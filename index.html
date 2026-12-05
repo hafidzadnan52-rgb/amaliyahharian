@@ -168,6 +168,53 @@
   .amal-box.bad{background:var(--red-soft);border-color:var(--red);}
   .scroll-x{overflow-x:auto;}
 
+  .pending-badge{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;padding:8px 16px;border-radius:100px;font-size:12.5px;font-weight:700;z-index:60;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;max-width:92vw;text-align:center;}
+  .day-switch{display:flex;gap:6px;background:var(--surface-alt);padding:4px;border-radius:100px;margin:0 0 14px;}
+  .day-switch button{flex:1;border:none;background:transparent;border-radius:100px;padding:8px 10px;font-family:inherit;font-weight:700;font-size:13.5px;color:var(--ink-soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.25;}
+  .day-switch button span{font-weight:500;font-size:11.5px;}
+  .day-switch button.active{background:var(--teal);color:#fff;}
+  .late-banner,.ramadhan-banner,.warn-banner{border-radius:var(--radius-s);padding:11px 14px;font-size:13.5px;line-height:1.5;margin-bottom:14px;}
+  .late-banner{background:var(--gold-soft);border:1px solid #E6D3A3;}
+  .ramadhan-banner{background:#1B4438;color:#F2F0E4;}
+  .warn-banner{background:var(--red-soft);border:1px solid #E3C3BE;}
+  .ramadhan-card{background:linear-gradient(135deg,#E4EEE9,#F5E9CC);}
+  .ann-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:var(--radius-m);padding:14px 16px;margin-bottom:10px;}
+  .ann-card.pinned{border-left-color:var(--gold);background:#FFFCF3;}
+  .ann-pin{font-size:11.5px;font-weight:700;color:var(--gold);margin-bottom:2px;}
+  .ann-title{font-weight:700;font-size:15px;}
+  .ann-msg{font-size:14px;line-height:1.55;margin-top:4px;}
+  .ann-meta{font-size:11.5px;color:var(--ink-soft);margin-top:6px;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:10px;}
+  .kpi-grid.two{grid-template-columns:repeat(2,1fr);}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-m);padding:14px 16px;}
+  .kpi.warn{background:var(--red-soft);}
+  .kpi-big{font-family:'Fraunces',serif;font-size:28px;font-weight:700;line-height:1.1;color:var(--ink);}
+  .kpi-small{font-size:12.5px;color:var(--ink-soft);margin-top:4px;}
+  .ov-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:0 14px;margin-top:4px;}
+  @media (max-width:820px){ .ov-grid{grid-template-columns:1fr;} }
+  .ov-h{margin:0 0 4px;font-size:15px;}
+  .ov-sub{margin:0 0 12px;font-size:12.5px;line-height:1.45;}
+  .ov-insight{margin-top:12px;font-size:13px;line-height:1.6;background:var(--surface-alt);border-radius:var(--radius-s);padding:9px 12px;}
+  .hbar-chart{display:flex;flex-direction:column;gap:7px;}
+  .hbar-row{display:grid;grid-template-columns:minmax(90px,40%) 1fr 48px;align-items:center;gap:8px;font-size:12.5px;}
+  .hbar-row:hover .hbar-fill{background:var(--teal-dark);}
+  .hbar-label{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .hbar-track{height:12px;background:var(--surface-alt);border-radius:4px;overflow:hidden;}
+  .hbar-fill{height:100%;background:var(--teal);border-radius:0 4px 4px 0;}
+  .hbar-val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-soft);font-weight:600;}
+  .vbar-chart{display:flex;align-items:flex-end;gap:8px;height:170px;}
+  .vbar-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;}
+  .vbar-col:hover .vbar-fill{background:var(--teal-dark);}
+  .vbar-val{font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-bottom:3px;font-variant-numeric:tabular-nums;}
+  .vbar-track{flex:1;width:100%;max-width:46px;display:flex;align-items:flex-end;border-bottom:1px solid var(--line);}
+  .vbar-fill{width:100%;background:var(--teal);border-radius:4px 4px 0 0;min-height:0;}
+  .vbar-label{font-size:11.5px;color:var(--ink-soft);margin-top:5px;text-align:center;}
+  .name-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .name-chip{background:var(--red-soft);border-radius:100px;padding:5px 12px;font-size:13px;font-weight:600;}
+  .name-chip small{font-weight:500;color:var(--ink-soft);margin-left:6px;}
+  .ov-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .ov-table th{text-align:left;font-size:12px;color:var(--ink-soft);border-bottom:1px solid var(--line);padding:7px 8px;white-space:nowrap;}
+  .ov-table td{border-bottom:1px solid var(--surface-alt);padding:7px 8px;white-space:nowrap;}
   .empty{text-align:center;padding:26px 10px;color:var(--ink-soft);font-size:14px;}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--teal-dark);color:#fff;padding:10px 20px;border-radius:100px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s ease;z-index:50;}
   .toast.show{opacity:1;}
@@ -228,10 +275,6 @@ const BADGE_LEVELS = [
 async function computeAchievements(studentId){
   const student = state.students.find(s=>s.id===studentId);
   if(!student) return null;
-  const groupTasks = tasksByGroup(student.group);
-  const dailyTotal = groupTasks.length || 0;
-  const haidExcludedIds = new Set(groupTasks.filter(t=>t.excludedDuringHaid).map(t=>t.id));
-  const haidExcludedCount = haidExcludedIds.size;
   const completeDateSet = new Set();
   try{
     const snap = await get(ref(db, 'amaliyah'));
@@ -244,8 +287,13 @@ async function computeAchievements(studentId){
         }
       });
       Object.keys(data).forEach(key=>{
+        const dateStr0 = key.slice('checklist-'.length);
+        const groupTasks = tasksByGroup(student.group, dateStr0);
+        const dailyTotal = groupTasks.length || 0;
+        const haidExcludedIds = new Set(groupTasks.filter(t=>t.excludedDuringHaid).map(t=>t.id));
+        const haidExcludedCount = haidExcludedIds.size;
         if(key.indexOf('checklist-')===0 && data[key] && data[key][studentId] && dailyTotal>0){
-          const dateStr = key.slice('checklist-'.length);
+          const dateStr = dateStr0;
           const isUdzurDay = udzurDates.has(dateStr);
           // hari udzur: amaliyah terkait shalat tidak wajib, jadi target hari itu dikurangi jumlahnya
           const requiredCount = isUdzurDay ? Math.max(0, dailyTotal - haidExcludedCount) : dailyTotal;
@@ -359,6 +407,97 @@ async function storeSet(key, value, shared=true){
     return false;
   }
 }
+
+/* ---------------- Penyimpanan per-item (anti data hilang) ----------------
+   Dulu setiap centang menyimpan SELURUH ceklis hari itu (semua santri) dari data
+   yang ada di HP orang tua. Kalau data di HP sudah usang (dibuka sejak pagi,
+   lewat tengah malam, atau orang tua lain mengisi di waktu yang sama), isian
+   orang lain/isian sebelumnya tertimpa dan hilang. Sekarang setiap centang hanya
+   menulis satu item (checklist-TANGGAL/santri/amaliyah), dan selama belum
+   terkonfirmasi server, perubahan disimpan sementara di HP lalu dikirim ulang. */
+const PENDING_KEY = 'p:pending-writes';
+function pendingLoad(){ try{ return JSON.parse(localStorage.getItem(PENDING_KEY)||'{}')||{}; }catch(e){ return {}; } }
+function pendingSave(m){ try{ localStorage.setItem(PENDING_KEY, JSON.stringify(m)); }catch(e){} }
+function pendingCount(){ return Object.keys(pendingLoad()).length; }
+function updatePendingBadge(){
+  let el = document.getElementById('pendingBadge');
+  if(!el){
+    el = document.createElement('div'); el.id = 'pendingBadge'; el.className = 'pending-badge';
+    el.onclick = ()=>{ flushPendingWrites(true); };
+    document.body.appendChild(el);
+  }
+  const n = pendingCount();
+  el.style.display = n ? 'block' : 'none';
+  el.textContent = n ? `⏳ ${n} isian belum terkirim — ketuk untuk kirim ulang` : '';
+}
+function writePathOnce(path, v, at){
+  return set(ref(db, 'amaliyah/'+path), v).then(()=>{
+    const m = pendingLoad();
+    if(m[path] && m[path].at===at){ delete m[path]; pendingSave(m); }
+    updatePendingBadge();
+    return true;
+  }).catch(e=>{ console.error('storePath error', path, e); return false; });
+}
+// hasil: true = tersimpan, false = ditolak server, 'pending' = belum terkonfirmasi (internet lambat/putus)
+async function storeSetPath(path, value){
+  const v = (value===undefined) ? null : value;
+  const at = Date.now() + Math.random();
+  const m = pendingLoad(); m[path] = {v, at}; pendingSave(m);
+  updatePendingBadge();
+  const timeout = new Promise(r=> setTimeout(()=> r('pending'), 10000));
+  return Promise.race([ writePathOnce(path, v, at), timeout ]);
+}
+let flushing = false;
+async function flushPendingWrites(manual){
+  if(flushing) return; flushing = true;
+  try{
+    const m = pendingLoad(); const paths = Object.keys(m);
+    if(!paths.length){ if(manual) showToast('Semua isian sudah terkirim'); return; }
+    if(manual) showToast('Mengirim ulang isian…');
+    const res = await Promise.all(paths.map(pth=> Promise.race([ writePathOnce(pth, m[pth].v, m[pth].at), new Promise(r=>setTimeout(()=>r('pending'),10000)) ])));
+    const ok = res.filter(x=>x===true).length;
+    if(manual) showToast(ok===paths.length ? '✓ Semua isian terkirim' : 'Sebagian belum terkirim, periksa internet');
+  } finally { flushing = false; updatePendingBadge(); }
+}
+function checklistPath(date, sid, tid){ return `${checklistKey(date)}/${fbKey(sid)}/${fbKey(tid)}`; }
+function udzurPath(date, sid){ return `${udzurKey(date)}/${fbKey(sid)}`; }
+// Terapkan isian yang belum terkirim ke data yang baru dimuat, supaya tampilan tidak "hilang" sebelum terkirim
+function overlayPending(date, checklistObj, udzurObj){
+  const m = pendingLoad();
+  Object.keys(m).forEach(path=>{
+    const parts = path.split('/');
+    if(parts[0]===checklistKey(date) && parts.length===3){
+      const [ , sid, tid] = parts;
+      const cur = {...(checklistObj[sid]||{})};
+      if(m[path].v) cur[tid] = m[path].v; else delete cur[tid];
+      checklistObj[sid] = cur;
+    } else if(parts[0]===udzurKey(date) && parts.length===2){
+      if(m[path].v) udzurObj[parts[1]] = true; else delete udzurObj[parts[1]];
+    }
+  });
+}
+
+/* ---------------- Mode Ramadhan ---------------- */
+function isRamadhanDate(dk){
+  const r = state.ramadhan;
+  return !!(r && r.enabled && r.start && r.end && dk >= r.start && dk <= r.end);
+}
+function isRamadhanToday(){ return isRamadhanDate(todayKey()); }
+function taskActiveOn(t, dk){
+  const ram = isRamadhanDate(dk || todayKey());
+  if(t.ramadhanOnly) return ram;
+  if(t.pauseInRamadhan && ram) return false;
+  return true;
+}
+const RAMADHAN_PACK = [
+  {name:'Makan sahur', haid:false},
+  {name:'Puasa Ramadhan', haid:true},
+  {name:'Shalat Tarawih', haid:true},
+  {name:"Tilawah Al-Qur'an minimal 1 juz", haid:false},
+  {name:'Sedekah / berbagi hari ini', haid:false},
+  {name:"Dzikir pagi & petang", haid:false},
+  {name:"Membaca do'a berbuka puasa", haid:false}
+];
 
 /* ---------------- Seed data ---------------- */
 const SEED_BANIN = [
@@ -753,13 +892,15 @@ async function initApp(){
   let featureFlags = await storeGet('feature-flags');
   let schoolCity = await storeGet('school-city');
   let appStartDate = await storeGet('app-start-date');
+  state.ramadhan = (await storeGet('ramadhan-mode')) || {enabled:false, start:'', end:''};
+  state.announcements = (await storeGet('announcements')) || [];
   state.students = students;
   state.tasks = tasks;
   state.credentials = credentials;
   state.walasAccounts = walasAccounts;
   state.saranList = saranList;
   state.appScriptUrl = appScriptUrl || '';
-  state.featureFlags = Object.assign({leaderboard:false, photo:false, analytics:false}, featureFlags||{});
+  state.featureFlags = Object.assign({leaderboard:false, photo:false, analytics:false, fillYesterday:true}, featureFlags||{});
   state.schoolCity = schoolCity || 'Jakarta';
   state.appStartDate = appStartDate || '';
   state.childPasswords = (await storeGet('child-passwords')) || {};
@@ -789,18 +930,45 @@ async function loadTodayChecklist(){
     storeGet(checklistKey(todayKey())),
     storeGet(udzurKey(todayKey()))
   ]);
-  state.todayChecklist = c || {};
-  state.todayUdzur = u || {};
+  const cl = c || {}, ud = u || {};
+  overlayPending(todayKey(), cl, ud);
+  state.todayChecklist = cl;
+  state.todayUdzur = ud;
+  state.todayLoadedFor = todayKey();
 }
-async function saveTodayChecklist(){ await storeSet(checklistKey(todayKey()), state.todayChecklist); }
-async function setUdzurToday(studentId, value){
-  const entries = {...state.todayUdzur};
+async function loadDayChecklist(date){
+  const [c, u] = await Promise.all([ storeGet(checklistKey(date)), storeGet(udzurKey(date)) ]);
+  const cl = c || {}, ud = u || {};
+  overlayPending(date, cl, ud);
+  state.dayData = { date, checklist: cl, udzur: ud };
+  return state.dayData;
+}
+function yesterdayKey(){ return addDaysIso(todayKey(), -1); }
+function canFillYesterday(){
+  if(state.featureFlags.fillYesterday===false) return false;
+  const y = yesterdayKey();
+  return !(state.appStartDate && y < state.appStartDate);
+}
+// data ceklis yang sedang dilihat orang tua (hari ini / kemarin)
+function ceklisView(){
+  if(state.ceklisDay==='yesterday' && canFillYesterday() && state.dayData && state.dayData.date===yesterdayKey()){
+    return { date: state.dayData.date, isToday:false, checklist: state.dayData.checklist, udzur: state.dayData.udzur };
+  }
+  return { date: todayKey(), isToday:true, checklist: state.todayChecklist, udzur: state.todayUdzur };
+}
+async function setUdzurOn(date, studentId, value){
+  const isToday = date===todayKey();
+  const target = isToday ? state.todayUdzur : (state.dayData && state.dayData.udzur) || {};
+  const entries = {...target};
   if(value){ entries[studentId] = true; } else { delete entries[studentId]; }
-  state.todayUdzur = entries;
-  await storeSet(udzurKey(todayKey()), entries);
+  if(isToday) state.todayUdzur = entries; else if(state.dayData) state.dayData.udzur = entries;
+  return storeSetPath(udzurPath(date, studentId), value ? true : null);
 }
+async function setUdzurToday(studentId, value){ return setUdzurOn(todayKey(), studentId, value); }
 function studentsByGroup(group){ return state.students.filter(s=>s.group===group); }
-function tasksByGroup(group){ return state.tasks.filter(t=>t.group===group); }
+// dk (opsional) = tanggal YYYY-MM-DD; amaliyah khusus Ramadhan hanya aktif di periode Ramadhan
+function tasksByGroup(group, dk){ return state.tasks.filter(t=>t.group===group && taskActiveOn(t, dk)); }
+function allTasksByGroup(group){ return state.tasks.filter(t=>t.group===group); }
 function doneEntries(studentId){ return state.todayChecklist[studentId] || {}; }
 function doneCount(studentId){ return Object.keys(doneEntries(studentId)).length; }
 
@@ -838,17 +1006,17 @@ async function computeGroupStatsForDates(dateKeys){
   const udzurCounts = {};
   state.students.forEach(s=>{ totals[s.id]=0; maxPossibleByStudent[s.id]=0; udzurCounts[s.id]=0; });
 
-  const groupTaskInfo = {};
-  ['banin','banat'].forEach(g=>{
-    const list = tasksByGroup(g);
-    groupTaskInfo[g] = {
+  const infoFor = (g, k)=>{
+    const list = tasksByGroup(g, k);
+    return {
       total: list.length,
       haidExcludedIds: new Set(list.filter(t=>t.excludedDuringHaid).map(t=>t.id)),
       haidExcludedCount: list.filter(t=>t.excludedDuringHaid).length
     };
-  });
+  };
 
   dateKeys.forEach((k, i)=>{
+    const groupTaskInfo = { banin: infoFor('banin', k), banat: infoFor('banat', k) };
     const checklistObj = checklistResults[i] || {};
     const udzurObj = udzurResults[i] || {};
     state.students.forEach(s=>{
@@ -1050,7 +1218,7 @@ async function computeAmalDetail(keys){
   const active = keys.map((k,i)=> state.students.some(s=> Object.keys(((chk[i]||{})[s.id])||{}).length>0));
   const today = todayKey();
   state.students.forEach(s=>{
-    const tasks = tasksByGroup(s.group);
+    const tasks = allTasksByGroup(s.group).filter(t=> keys.some(k=> taskActiveOn(t, k)));
     const rec = {};
     tasks.forEach(t=>{ rec[t.id] = { id:t.id, name:t.name, done:0, maxDays:0 }; });
     daily[s.id] = [];
@@ -1059,6 +1227,7 @@ async function computeAmalDetail(keys){
       const entries = ((chk[i]||{})[s.id]) || {};
       let dayDone = 0, dayReq = 0;
       tasks.forEach(t=>{
+        if(!taskActiveOn(t, k)) return; // amaliyah tidak berlaku di tanggal ini (mode Ramadhan)
         if(udzur && t.excludedDuringHaid) return; // hari udzur: amaliyah shalat tidak wajib
         dayReq++; rec[t.id].maxDays++;
         if(Object.prototype.hasOwnProperty.call(entries, t.id)){ rec[t.id].done++; dayDone++; }
@@ -1546,7 +1715,7 @@ function keysForPeriod(period, periodValue){
 }
 async function computeItemStats(keys, group){
   const students = studentsByGroup(group);
-  const tasks = tasksByGroup(group);
+  const tasks = allTasksByGroup(group).filter(t=> keys.some(k=> taskActiveOn(t, k)));
   if(students.length===0 || tasks.length===0 || keys.length===0){
     return tasks.map(t=>({id:t.id, name:t.name, done:0, maxPossible:0, pct:0}));
   }
@@ -1564,8 +1733,8 @@ async function computeItemStats(keys, group){
       });
     });
   });
-  const maxPossible = students.length * keys.length;
   const rows = tasks.map(t=>{
+    const maxPossible = students.length * keys.filter(k=> taskActiveOn(t, k)).length;
     const done = counts[t.id]||0;
     const pct = maxPossible ? Math.round(done/maxPossible*1000)/10 : 0;
     return { id:t.id, name:t.name, done, maxPossible, pct };
@@ -1576,10 +1745,9 @@ async function computeItemStats(keys, group){
 async function computeTrend(keys, group){
   if(keys.length===0) return [];
   const students = studentsByGroup(group);
-  const total = tasksByGroup(group).length;
   const results = await Promise.all(keys.map(k=> storeGet(checklistKey(k))));
-  const maxPerDay = students.length * (total||1);
   return keys.map((k,i)=>{
+    const maxPerDay = students.length * (tasksByGroup(group, k).length||1);
     const obj = results[i] || {};
     let doneSum = 0;
     students.forEach(s=>{ doneSum += Object.keys(obj[s.id]||{}).length; });
@@ -1602,6 +1770,8 @@ async function computeCalendar(studentId, ym, total){
     if(state.appStartDate && k < state.appStartDate) return { date:k, day:dayNum, status:'before-start' };
     const obj = results[i];
     const doneN = obj && obj[studentId] ? Object.keys(obj[studentId]).length : 0;
+    const stu = state.students.find(s=>s.id===studentId);
+    if(stu) total = tasksByGroup(stu.group, k).length;
     let status;
     if(doneN===0) status = 'none';
     else if(total && doneN>=total) status = 'full';
@@ -1619,11 +1789,13 @@ async function computeStreak(studentId, total){
   }
   const results = await Promise.all(days.map(k=> storeGet(checklistKey(k))));
   const doneCounts = results.map(obj=> obj && obj[studentId] ? Object.keys(obj[studentId]).length : 0);
+  const stu = state.students.find(s=>s.id===studentId);
+  const totals = days.map(k=> stu ? (tasksByGroup(stu.group, k).length || total) : total);
   let idx = 0;
-  if(doneCounts[0] < total) idx = 1;
+  if(doneCounts[0] < totals[0]) idx = 1;
   let streak = 0;
   for(; idx<doneCounts.length; idx++){
-    if(doneCounts[idx] >= total) streak++;
+    if(doneCounts[idx] >= totals[idx]) streak++;
     else break;
   }
   return streak;
@@ -1700,24 +1872,57 @@ function isIshaTimeReached(){
   const ishaDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), h, m, 0);
   return now >= ishaDate;
 }
+function saveResultToast(res){
+  if(res===true) showToast('✓ Tersimpan otomatis');
+  else if(res==='pending') showToast('Internet lambat — isian disimpan di HP & dikirim otomatis begitu tersambung');
+  else showToast('Gagal menyimpan, periksa internet lalu coba lagi');
+}
+// Jika aplikasi dibiarkan terbuka melewati tengah malam, muat ulang ceklis hari ini dulu
+async function ensureTodayFresh(){
+  if(state.todayLoadedFor !== todayKey()){
+    await loadTodayChecklist();
+    if(state.dayData && state.dayData.date !== yesterdayKey()) state.dayData = null;
+    return false;
+  }
+  return true;
+}
 async function toggleTask(studentId, taskId){
   const task = state.tasks.find(t=>t.id===taskId);
   if(!task) return;
-  if(state.todayUdzur[studentId] && task.excludedDuringHaid) return; // amaliyah terkait shalat, dikecualikan saat udzur hari ini
-  const entries = {...(state.todayChecklist[studentId]||{})};
+  if(!(await ensureTodayFresh())){ render(); showToast('Tanggal sudah berganti, ceklis dimuat ulang. Silakan centang lagi.'); return; }
+  const view = ceklisView();
+  if(!taskActiveOn(task, view.date)) return;
+  if(view.udzur[studentId] && task.excludedDuringHaid) return; // amaliyah terkait shalat, dikecualikan saat udzur
+  const entries = {...(view.checklist[studentId]||{})};
   const isDone = !!entries[taskId];
-  if(!isDone){
+  if(!isDone && view.isToday){
     if(task.lockUntilIsya && !isIshaTimeReached()){
       showToast(`Belum masuk waktu Isya${state.ishaInfo && state.ishaInfo.time ? ' (±'+state.ishaInfo.time+')' : ''}, ceklis ini belum bisa diisi`);
       return;
     }
   }
-  if(entries[taskId]){ delete entries[taskId]; }
-  else { entries[taskId] = { time: new Date().toISOString(), photo: null }; }
-  state.todayChecklist = {...state.todayChecklist, [studentId]:entries};
+  const prevEntries = view.checklist[studentId];
+  let newVal = null;
+  if(isDone){ delete entries[taskId]; }
+  else {
+    newVal = { time: new Date().toISOString(), photo: null };
+    if(!view.isToday) newVal.late = true; // diisi susulan (untuk hari kemarin)
+    entries[taskId] = newVal;
+  }
+  const applyLocal = (val)=>{
+    if(view.isToday) state.todayChecklist = {...state.todayChecklist, [studentId]:val};
+    else if(state.dayData) state.dayData.checklist = {...state.dayData.checklist, [studentId]:val};
+  };
+  applyLocal(entries);
   render();
-  const ok = await storeSet(checklistKey(todayKey()), state.todayChecklist);
-  showToast(ok ? '✓ Tersimpan otomatis' : 'Gagal menyimpan, periksa internet lalu coba lagi');
+  const res = await storeSetPath(checklistPath(view.date, studentId, taskId), newVal);
+  if(res===false){
+    // ditolak server: kembalikan tampilan agar orang tua tahu belum tersimpan
+    const m = pendingLoad(); delete m[checklistPath(view.date, studentId, taskId)]; pendingSave(m); updatePendingBadge();
+    applyLocal(prevEntries||{});
+    render();
+  }
+  saveResultToast(res);
 }
 function fileToBase64(file){
   return new Promise((resolve, reject)=>{
@@ -1753,13 +1958,17 @@ async function attachTaskPhoto(studentId, taskId, file){
   const safeName = `${student?student.name:'santri'}-${task?task.name:'amaliyah'}-${Date.now()}.jpg`.replace(/[^a-zA-Z0-9.\-]+/g,'_');
   const url = await uploadPhotoToDrive(file, safeName);
   if(!url){ showToast('Gagal mengunggah foto, coba lagi'); return; }
-  const entries = {...(state.todayChecklist[studentId]||{})};
+  const view = ceklisView();
+  const entries = {...(view.checklist[studentId]||{})};
   const existing = entries[taskId];
-  entries[taskId] = { time: (existing && existing.time) || new Date().toISOString(), photo: url };
-  state.todayChecklist = {...state.todayChecklist, [studentId]:entries};
+  const val = { ...(existing||{}), time: (existing && existing.time) || new Date().toISOString(), photo: url };
+  if(!view.isToday && !existing) val.late = true;
+  entries[taskId] = val;
+  if(view.isToday) state.todayChecklist = {...state.todayChecklist, [studentId]:entries};
+  else if(state.dayData) state.dayData.checklist = {...state.dayData.checklist, [studentId]:entries};
   render();
-  await saveTodayChecklist();
-  showToast('Foto bukti tersimpan');
+  const res = await storeSetPath(checklistPath(view.date, studentId, taskId), val);
+  showToast(res===true ? 'Foto bukti tersimpan' : (res==='pending' ? 'Foto akan dikirim otomatis begitu internet tersambung' : 'Gagal menyimpan foto, coba lagi'));
 }
 async function addStudent(data){
   const name = (data.name||'').trim();
@@ -2006,7 +2215,7 @@ function attachLoginEvents(){
 /* ================= Admin ================= */
 function renderAdmin(){
   const unreadSaran = state.saranList.filter(s=>!s.read).length;
-  const tabs = [['today','Hari Ini'],['students','Santri'],['tasks','Amaliyah'],['monthly','Rekap']];
+  const tabs = [['today','Hari Ini'],['students','Santri'],['tasks','Amaliyah'],['monthly','Rekap'],['rekapall','Rekap Menyeluruh'],['pengumuman','Pengumuman']];
   if(state.featureFlags.analytics) tabs.push(['analytics','Analitik']);
   tabs.push(['galeri','Galeri Foto']);
   tabs.push(['simulasi','Simulasi Nilai'], ['saran',`Saran & Masukan${unreadSaran?` (${unreadSaran})`:''}`], ['settings','Pengaturan']);
@@ -2020,6 +2229,8 @@ function renderAdmin(){
   if(state.adminTab==='galeri') body = renderAdminGaleri();
   if(state.adminTab==='simulasi') body = renderAdminSimulasi();
   if(state.adminTab==='saran') body = renderAdminSaran();
+  if(state.adminTab==='rekapall') body = renderAdminRekapMenyeluruh();
+  if(state.adminTab==='pengumuman') body = renderAdminPengumuman();
   if(state.adminTab==='settings') body = renderAdminSettings();
   return `
   ${renderTopbar()}
@@ -2144,8 +2355,8 @@ function renderAdminStudents(){
 
 function renderAdminTasks(){
   const groups = [['banin','Banin'],['banat','Banat']];
-  return groups.map(([g,label])=>{
-    const list = tasksByGroup(g);
+  return renderRamadhanTaskHelp() + groups.map(([g,label])=>{
+    const list = allTasksByGroup(g);
     return `
     <div class="section-title">Amaliyah ${label}</div>
     <div class="card">
@@ -2164,7 +2375,9 @@ function renderAdminTasks(){
         }
         return `
         <div class="list-edit-row">
-          <div class="nm">${t.name}${t.lockUntilIsya?'<div class="muted" style="font-size:12px;">🔒 Terkunci hingga waktu Isya</div>':''}${(g==='banat'&&t.excludedDuringHaid)?'<div class="muted" style="font-size:12px;">🕌 Terkait shalat — dikecualikan saat udzur haid</div>':''}</div>
+          <div class="nm">${t.name}${t.lockUntilIsya?'<div class="muted" style="font-size:12px;">🔒 Terkunci hingga waktu Isya</div>':''}${(g==='banat'&&t.excludedDuringHaid)?'<div class="muted" style="font-size:12px;">🕌 Terkait shalat — dikecualikan saat udzur haid</div>':''}${t.ramadhanOnly?'<div class="muted" style="font-size:12px;">🌙 Khusus Ramadhan — hanya tampil saat Mode Ramadhan berlangsung</div>':''}${t.pauseInRamadhan?'<div class="muted" style="font-size:12px;">⏸ Diliburkan selama Ramadhan</div>':''}</div>
+          <button class="icon-btn ${t.ramadhanOnly?'active':'inactive'}" data-ram-task="${t.id}" title="${t.ramadhanOnly?'Lepas tanda khusus Ramadhan':'Jadikan amaliyah khusus Ramadhan'}">🌙</button>
+          ${t.ramadhanOnly?'':`<button class="icon-btn ${t.pauseInRamadhan?'active':'inactive'}" data-pause-task="${t.id}" title="${t.pauseInRamadhan?'Tetap berlakukan saat Ramadhan':'Liburkan amaliyah ini selama Ramadhan'}">⏸</button>`}
           <button class="icon-btn" data-lock-task="${t.id}" title="${t.lockUntilIsya?'Nonaktifkan kunci waktu Isya':'Kunci amaliyah ini sampai waktu Isya masuk (berdasar jadwal shalat kota sekolah)'}">${t.lockUntilIsya?'🔒':'🔓'}</button>
           ${g==='banat'?`<button class="icon-btn ${t.excludedDuringHaid?'active':'inactive'}" data-haid-task="${t.id}" title="${t.excludedDuringHaid?'Batalkan: amaliyah ini tidak lagi dikecualikan saat udzur haid':'Tandai amaliyah ini terkait shalat, supaya dikecualikan otomatis saat santri udzur (haid)'}">🕌</button>`:''}
           <button class="icon-btn" data-edit-task="${t.id}">✎</button>
@@ -2577,6 +2790,7 @@ function renderAdminSettings(){
     </div>
     <button class="btn btn-primary btn-block" id="saveAppStartDateBtn">Simpan Tanggal Mulai</button>
   </div>
+  ${renderRamadhanSettingsCard()}
   <div class="card" style="max-width:440px;">
     <h3 style="margin-top:0;font-size:16px;">Fitur Tambahan</h3>
     <p class="muted" style="margin:0 0 12px;line-height:1.55;">Fitur berikut disembunyikan secara default. Aktifkan sesuai kebutuhan sekolah.</p>
@@ -2591,6 +2805,10 @@ function renderAdminSettings(){
     <label class="check-row" for="ffAnalytics" style="margin-top:10px;">
       <input type="checkbox" id="ffAnalytics" ${state.featureFlags.analytics?'checked':''}>
       <span>Tab Analitik (grafik tren) — tampil di sisi admin</span>
+    </label>
+    <label class="check-row" for="ffYesterday" style="margin-top:10px;">
+      <input type="checkbox" id="ffYesterday" ${state.featureFlags.fillYesterday!==false?'checked':''}>
+      <span>Isi susulan hari kemarin — orang tua bisa mencentang amaliyah kemarin (ditandai "susulan")</span>
     </label>
     <button class="btn btn-primary btn-block" id="saveFeatureFlagsBtn" style="margin-top:14px;">Simpan Pengaturan Fitur</button>
   </div>`;
@@ -2768,6 +2986,9 @@ function attachAdminEvents(){
     document.querySelectorAll('[data-del-task]').forEach(el=>{ el.onclick = ()=> deleteTask(el.dataset.delTask); });
     document.querySelectorAll('[data-lock-task]').forEach(el=>{ el.onclick = ()=> toggleTaskLockIsya(el.dataset.lockTask); });
     document.querySelectorAll('[data-haid-task]').forEach(el=>{ el.onclick = ()=> toggleTaskHaidExclude(el.dataset.haidTask); });
+    document.querySelectorAll('[data-ram-task]').forEach(el=>{ el.onclick = ()=> toggleTaskFlag(el.dataset.ramTask, 'ramadhanOnly'); });
+    document.querySelectorAll('[data-pause-task]').forEach(el=>{ el.onclick = ()=> toggleTaskFlag(el.dataset.pauseTask, 'pauseInRamadhan'); });
+    const packBtn = document.getElementById('addRamadhanPackBtn'); if(packBtn) packBtn.onclick = addRamadhanPack;
   }
   if(state.adminTab==='monthly'){
     const periodSelect = document.getElementById('recapPeriodSelect');
@@ -3030,6 +3251,8 @@ function attachAdminEvents(){
       document.getElementById('simExplainText').textContent = simExplainText(r, rate);
     };
   }
+  if(state.adminTab==='rekapall') attachRekapMenyeluruhEvents();
+  if(state.adminTab==='pengumuman') attachPengumumanEvents();
   if(state.adminTab==='saran'){
     document.querySelectorAll('[data-saranfilter]').forEach(btn=>{
       btn.onclick = ()=>{ state.saranFilter = btn.dataset.saranfilter; render(); };
@@ -3075,6 +3298,17 @@ function attachAdminEvents(){
       render();
       showToast('Kota sekolah tersimpan');
     };
+    document.getElementById('saveRamadhanBtn').onclick = async ()=>{
+      const enabled = document.getElementById('ramEnabled').checked;
+      const start = document.getElementById('ramStart').value, end = document.getElementById('ramEnd').value;
+      if(enabled && (!start || !end)){ showToast('Isi tanggal awal dan akhir Ramadhan dulu'); return; }
+      if(enabled && end < start){ showToast('Tanggal akhir harus sesudah tanggal awal'); return; }
+      const val = { enabled, start, end };
+      const ok = await storeSet('ramadhan-mode', val);
+      if(ok) state.ramadhan = val;
+      render();
+      showToast(ok ? (enabled ? 'Mode Ramadhan disimpan 🌙' : 'Mode Ramadhan dinonaktifkan') : 'Gagal menyimpan');
+    };
     document.getElementById('saveAppStartDateBtn').onclick = async ()=>{
       const val = document.getElementById('appStartDateInput').value;
       state.appStartDate = val || '';
@@ -3090,7 +3324,8 @@ function attachAdminEvents(){
       const flags = {
         leaderboard: document.getElementById('ffLeaderboard').checked,
         photo: document.getElementById('ffPhoto').checked,
-        analytics: document.getElementById('ffAnalytics').checked
+        analytics: document.getElementById('ffAnalytics').checked,
+        fillYesterday: document.getElementById('ffYesterday').checked
       };
       state.featureFlags = flags;
       await storeSet('feature-flags', flags);
@@ -3381,13 +3616,29 @@ function renderParentPilih(group){
       </div>`).join('')}
   </div>`;
 }
+function renderCeklisDaySwitch(){
+  if(!canFillYesterday()) return '';
+  const y = yesterdayKey();
+  const isY = state.ceklisDay==='yesterday';
+  return `<div class="day-switch" role="tablist">
+    <button class="${!isY?'active':''}" data-ceklis-day="today">Hari ini<span>${fmtDayShort(todayKey())}</span></button>
+    <button class="${isY?'active':''}" data-ceklis-day="yesterday">Kemarin (susulan)<span>${fmtDayShort(y)}</span></button>
+  </div>`;
+}
 function renderParentCeklis(child){
-  const list = tasksByGroup(child.group);
-  const entries = doneEntries(child.id);
+  const wantYesterday = state.ceklisDay==='yesterday' && canFillYesterday();
+  if(wantYesterday && !(state.dayData && state.dayData.date===yesterdayKey())){
+    return `${childGreeting(child)}${renderCeklisDaySwitch()}<div class="card"><div class="empty">Memuat ceklis kemarin…</div></div>`;
+  }
+  const view = ceklisView();
+  const dayWord = view.isToday ? 'hari ini' : 'kemarin';
+  const list = tasksByGroup(child.group, view.date);
+  const entries = view.checklist[child.id] || {};
   const streak = state.streakCount || 0;
-  const isUdzur = !!state.todayUdzur[child.id];
-  const ishaReached = isIshaTimeReached();
+  const isUdzur = !!view.udzur[child.id];
+  const ishaReached = view.isToday ? isIshaTimeReached() : true;
   const ishaLabel = (state.ishaInfo && state.ishaInfo.date===todayKey() && state.ishaInfo.time) ? state.ishaInfo.time : null;
+  const pendingN = pendingCount();
 
   const effectiveList = isUdzur ? list.filter(t=>!t.excludedDuringHaid) : list;
   const done = effectiveList.filter(t=> !!entries[t.id]).length;
@@ -3397,21 +3648,25 @@ function renderParentCeklis(child){
   <div class="card" style="margin-bottom:14px;">
     <label class="check-row" for="udzurToggle">
       <input type="checkbox" id="udzurToggle" ${isUdzur?'checked':''}>
-      <span>Tandai udzur (haid) hari ini — amaliyah terkait shalat tidak perlu diisi dan tidak memengaruhi nilai; amaliyah lain tetap perlu diisi seperti biasa</span>
+      <span>Tandai udzur (haid) ${dayWord} — amaliyah terkait shalat tidak perlu diisi dan tidak memengaruhi nilai; amaliyah lain tetap perlu diisi seperti biasa</span>
     </label>
   </div>` : '';
 
   return `
   ${childGreeting(child)}
-  ${streak>0?`<div class="streak-badge">🔥 ${streak} hari berturut-turut mengisi lengkap!</div>`:''}
+  ${renderCeklisDaySwitch()}
+  ${!view.isToday?`<div class="late-banner">📝 <b>Mode isi susulan untuk kemarin, ${fmtDayLong(view.date)}.</b> Centang amaliyah yang benar-benar sudah dikerjakan ananda kemarin. Isian ini ditandai "susulan".</div>`:''}
+  ${isRamadhanDate(view.date)?`<div class="ramadhan-banner">🌙 <b>Ramadhan Mubarak!</b> Amaliyah khusus Ramadhan ditandai 🌙 di bawah.</div>`:''}
+  ${pendingN?`<div class="warn-banner">⏳ Ada ${pendingN} isian yang belum terkirim ke sekolah karena internet. Jangan hapus data aplikasi; isian akan dikirim otomatis saat tersambung. <button class="btn btn-ghost btn-sm" id="flushPendingBtn" style="margin-top:8px;">Kirim ulang sekarang</button></div>`:''}
+  ${view.isToday && streak>0?`<div class="streak-badge">🔥 ${streak} hari berturut-turut mengisi lengkap!</div>`:''}
   ${udzurToggle}
-  ${isUdzur?`<div class="card" style="margin-bottom:14px;"><div class="empty">🤲 Hari ini ditandai udzur (haid). Amaliyah terkait shalat ditandai "Udzur" di bawah dan tidak dihitung dalam nilai; amaliyah lain tetap perlu diisi seperti biasa.</div></div>`:''}
+  ${isUdzur?`<div class="card" style="margin-bottom:14px;"><div class="empty">🤲 ${view.isToday?'Hari ini':'Kemarin'} ditandai udzur (haid). Amaliyah terkait shalat ditandai "Udzur" di bawah dan tidak dihitung dalam nilai; amaliyah lain tetap perlu diisi seperti biasa.</div></div>`:''}
   <div class="honesty-banner">
     <div class="ic">🤲</div>
     <div class="txt"><b>Sebelum menceklis…</b>Pastikan yang Anda centang benar-benar sudah dikerjakan anak. Kejujuran orang tua adalah teladan pertama bagi kejujuran anak.</div>
   </div>
   <div class="autosave-note">✅ <b>Tidak ada tombol Kirim.</b> Setiap kali Anda mengetuk kotak amaliyah, data <b>langsung tersimpan otomatis</b> ke sistem. Cukup centang, lalu selesai.</div>
-  <div class="section-title">Ceklis Amaliyah Hari Ini (${done}/${total})</div>
+  <div class="section-title">Ceklis Amaliyah ${view.isToday?'Hari Ini':'Kemarin'} (${done}/${total})</div>
   <div class="card">
     ${list.length===0?'<div class="empty">Admin belum menambahkan amaliyah untuk kelompok ini.</div>':list.map(t=>{
       const isHaidExcluded = isUdzur && t.excludedDuringHaid;
@@ -3419,7 +3674,7 @@ function renderParentCeklis(child){
         return `
         <div class="task-item">
           <div class="chk locked" title="Udzur (haid) — tidak perlu diisi hari ini">🤲</div>
-          <div class="task-label">${t.name}<div class="muted" style="font-size:12px;margin-top:2px;">Udzur (haid) — tidak dihitung hari ini</div></div>
+          <div class="task-label">${t.ramadhanOnly?'🌙 ':''}${t.name}<div class="muted" style="font-size:12px;margin-top:2px;">Udzur (haid) — tidak dihitung ${dayWord}</div></div>
         </div>`;
       }
       const entry = entries[t.id]; const isDone = !!entry; const photo = entry && entry.photo;
@@ -3427,7 +3682,7 @@ function renderParentCeklis(child){
       return `
       <div class="task-item">
         <div class="chk ${isDone?'done':''} ${locked?'locked':''}" data-toggle-task="${t.id}" title="${locked?('Terkunci hingga waktu Isya'+(ishaLabel?(' (±'+ishaLabel+')'):'')):''}">${locked?'🔒':''}</div>
-        <div class="task-label ${isDone?'done':''}">${t.name}${locked?`<div class="muted" style="font-size:12px;margin-top:2px;">Terkunci hingga waktu Isya${ishaLabel?(' (±'+ishaLabel+')'):''}</div>`:''}</div>
+        <div class="task-label ${isDone?'done':''}">${t.ramadhanOnly?'🌙 ':''}${t.name}${isDone&&entry.late?'<div class="muted" style="font-size:12px;margin-top:2px;">Diisi susulan</div>':''}${locked?`<div class="muted" style="font-size:12px;margin-top:2px;">Terkunci hingga waktu Isya${ishaLabel?(' (±'+ishaLabel+')'):''}</div>`:''}</div>
         ${isDone?`<div class="task-time">${fmtTime(entry.time)}</div>`:''}
         ${state.featureFlags.photo?`
         <label class="cam-btn" title="${photo?'Ganti foto bukti':'Tambah foto bukti'}">
@@ -3438,7 +3693,7 @@ function renderParentCeklis(child){
       </div>`;
     }).join('')}
   </div>
-  <p class="muted" style="margin:-6px 0 0;">Ceklis otomatis dicatat waktunya, dan direset setiap hari.</p>`;
+  <p class="muted" style="margin:-6px 0 0;">Ceklis otomatis dicatat waktunya, dan direset setiap hari.${canFillYesterday()?' Lupa mengisi kemarin? Pilih "Kemarin (susulan)" di atas.':''}</p>`;
 }
 function renderParentNilai(child){
   const ym = state.profileMonth || currentYm();
@@ -3555,7 +3810,7 @@ function renderParent(){
     return `
     ${renderTopbar()}
     ${renderSidebar(preTabs, state.parentTab, 'ptab')}
-    <div class="wrap" style="padding-top:20px;">${body}</div>`;
+    <div class="wrap" style="padding-top:20px;">${state.parentTab==='pilih'?renderAnnouncementsForParent(group):''}${body}</div>`;
   }
   const child = state.students.find(s=>s.id===state.selectedChildId);
   if(!child){ state.selectedChildId=null; state.parentTab='pilih'; return renderParent(); }
@@ -3581,6 +3836,7 @@ function renderParent(){
       <div style="font-weight:600;font-size:15px;">${child.name}</div>
       <button class="btn btn-ghost btn-sm" id="switchChild">Ganti anak</button>
     </div>
+    ${state.parentTab==='ceklis'?renderAnnouncementsForParent(group):''}
     ${body}
   </div>`;
 }
@@ -3659,8 +3915,22 @@ function attachParentEvents(){
     };
   });
   document.querySelectorAll('[data-toggle-task]').forEach(el=>{
-    el.onclick = ()=> toggleTask(state.selectedChildId, el.dataset.toggleTask);
+    el.onclick = ()=>{
+      if(state.ceklisDay==='yesterday' && !(state.dayData && state.dayData.date===yesterdayKey())) return;
+      toggleTask(state.selectedChildId, el.dataset.toggleTask);
+    };
   });
+  document.querySelectorAll('[data-ceklis-day]').forEach(el=>{
+    el.onclick = async ()=>{
+      state.ceklisDay = el.dataset.ceklisDay;
+      render();
+      if(state.ceklisDay==='yesterday'){ await loadDayChecklist(yesterdayKey()); }
+      else { await loadTodayChecklist(); }
+      render();
+    };
+  });
+  const flushBtn = document.getElementById('flushPendingBtn');
+  if(flushBtn) flushBtn.onclick = async ()=>{ await flushPendingWrites(true); render(); };
   document.querySelectorAll('[data-photo-task]').forEach(el=>{
     el.onchange = (e)=>{
       const file = e.target.files[0];
@@ -3670,9 +3940,11 @@ function attachParentEvents(){
   const udzurToggleEl = document.getElementById('udzurToggle');
   if(udzurToggleEl){
     udzurToggleEl.onchange = async (e)=>{
-      await setUdzurToday(state.selectedChildId, e.target.checked);
+      const view = ceklisView();
+      const res = await setUdzurOn(view.date, state.selectedChildId, e.target.checked);
       render();
-      showToast(e.target.checked ? 'Hari ini ditandai udzur (haid)' : 'Tanda udzur dibatalkan');
+      if(res===true) showToast(e.target.checked ? (view.isToday?'Hari ini':'Kemarin')+' ditandai udzur (haid)' : 'Tanda udzur dibatalkan');
+      else saveResultToast(res);
     };
   }
   document.querySelectorAll('[data-pperiod]').forEach(el=>{
@@ -3768,7 +4040,7 @@ async function loadRiwayat(child, ym){
     const last7 = last7Keys.map((k,i)=>{
       const ud = !!((udz[i]||{})[sid]);
       const ent = (chk[i]||{})[sid] || {};
-      const req = tasks.filter(t=>!(ud && t.excludedDuringHaid));
+      const req = tasksByGroup(child.group, k).filter(t=>!(ud && t.excludedDuringHaid));
       return { date:k, done:req.filter(t=>ent[t.id]).length, req:req.length, udzur:ud,
                before: !!(state.appStartDate && k<state.appStartDate) };
     });
@@ -3806,13 +4078,13 @@ function renderParentRiwayat(child){
   });
   let detail = '';
   if(r.sel){
-    const tasks = tasksByGroup(child.group);
+    const tasks = tasksByGroup(child.group, r.sel.date);
     detail = `<div class="detail-panel" style="margin:12px 0 0;">
       <div style="font-weight:600;font-size:13.5px;margin-bottom:6px;">${fmtDayLong(r.sel.date)}${r.sel.udzur?' · Udzur':''}</div>
       ${tasks.map(t=>{
         const ex = r.sel.udzur && t.excludedDuringHaid;
         const e = r.sel.entries[t.id];
-        const st = ex ? 'Udzur' : (e ? '✓ '+fmtTime(e.time) : '✗ Belum');
+        const st = ex ? 'Udzur' : (e ? '✓ '+fmtTime(e.time)+(e.late?' (susulan)':'') : '✗ Belum');
         return `<div class="detail-row"><span>${escapeHtml(t.name)}</span><b>${st}</b></div>`;
       }).join('')}
     </div>`;
@@ -3907,7 +4179,9 @@ function openChild(id){
   state.profileMonth = currentYm();
   state.profileResult = null;
   state.riwayat = null;
+  state.ceklisDay = 'today'; state.dayData = null;
   render();
+  loadTodayChecklist().then(render); // ambil data terbaru dari server setiap kali anak dibuka
   loadProfile(state.students.find(s=>s.id===id), state.profileMonth);
 }
 function renderParentPassword(child){
@@ -3938,8 +4212,425 @@ function renderParentPassword(child){
   </div>`;
 }
 
+/* ================= Pengumuman Sekolah ================= */
+function activeAnnouncements(group){
+  const today = todayKey();
+  return (state.announcements||[])
+    .filter(a=> (!a.until || a.until >= today) && (!a.group || a.group==='all' || a.group===group))
+    .sort((a,b)=> (b.pinned?1:0)-(a.pinned?1:0) || String(b.createdAt).localeCompare(String(a.createdAt)));
+}
+function renderAnnouncementsForParent(group){
+  const list = activeAnnouncements(group);
+  if(!list.length) return '';
+  return `<div class="section-title">📢 Pengumuman Sekolah</div>
+  ${list.map(a=>`<div class="ann-card ${a.pinned?'pinned':''}">
+    ${a.pinned?'<div class="ann-pin">📌 Penting</div>':''}
+    <div class="ann-title">${escapeHtml(a.title||'Pengumuman')}</div>
+    <div class="ann-msg">${escapeHtml(a.message||'').replace(/\n/g,'<br>')}</div>
+    <div class="ann-meta">${fmtDateTime(a.createdAt)}${a.until?` · berlaku s.d. ${fmtDayShort(a.until)}`:''}</div>
+  </div>`).join('')}`;
+}
+async function saveAnnouncements(mutator){
+  const fresh = (await storeGet('announcements')) || [];
+  const next = mutator(fresh.slice());
+  const ok = await storeSet('announcements', next);
+  if(ok) state.announcements = next;
+  return ok;
+}
+function renderAdminPengumuman(){
+  const all = (state.announcements||[]).slice().sort((a,b)=> String(b.createdAt).localeCompare(String(a.createdAt)));
+  const today = todayKey();
+  const grpLabel = g=> g==='banin'?'Banin':(g==='banat'?'Banat':'Semua orang tua');
+  return `
+  <div class="section-title">Buat Pengumuman</div>
+  <div class="card" style="max-width:560px;">
+    <p class="muted" style="margin:0 0 12px;line-height:1.55;">Pengumuman tampil di beranda orang tua (halaman pilih anak dan halaman ceklis).</p>
+    <div class="field"><label>Judul</label><input type="text" id="annTitle" placeholder="mis. Libur Akhir Semester"></div>
+    <div class="field"><label>Isi pengumuman</label><textarea id="annMessage" rows="4" placeholder="Tulis isi pengumuman…"></textarea></div>
+    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end;">
+      <div class="field" style="flex:1;min-width:160px;"><label>Untuk</label>
+        <select id="annGroup"><option value="all">Semua orang tua</option><option value="banin">Orang tua Banin</option><option value="banat">Orang tua Banat</option></select></div>
+      <div class="field" style="flex:1;min-width:160px;"><label>Tampil sampai (opsional)</label><input type="date" id="annUntil" min="${today}"></div>
+    </div>
+    <label class="check-row" for="annPinned"><input type="checkbox" id="annPinned"> Sematkan di paling atas (penting)</label>
+    <button class="btn btn-primary btn-block" id="addAnnBtn">Terbitkan Pengumuman</button>
+  </div>
+  <div class="section-title">Daftar Pengumuman (${all.length})</div>
+  <div class="card">
+    ${all.length===0?'<div class="empty">Belum ada pengumuman.</div>':all.map(a=>{
+      const expired = a.until && a.until < today;
+      return `<div class="saran-item">
+        <div class="row between" style="align-items:flex-start;gap:10px;">
+          <div style="min-width:0;">
+            <div style="font-weight:700;">${a.pinned?'📌 ':''}${escapeHtml(a.title||'Pengumuman')}</div>
+            <div class="muted" style="font-size:12px;">${fmtDateTime(a.createdAt)} · ${grpLabel(a.group)}${a.until?` · s.d. ${fmtDayShort(a.until)}`:''} ${expired?'<span class="pill" style="background:var(--surface-alt);">Sudah berakhir</span>':'<span class="pill teal">Tampil</span>'}</div>
+          </div>
+          <div class="row" style="gap:6px;flex-shrink:0;">
+            <button class="icon-btn" data-ann-pin="${a.id}" title="${a.pinned?'Lepas sematan':'Sematkan'}">${a.pinned?'📌':'📍'}</button>
+            <button class="icon-btn" data-ann-del="${a.id}" title="Hapus">✕</button>
+          </div>
+        </div>
+        <p class="saran-msg">${escapeHtml(a.message||'').replace(/\n/g,'<br>')}</p>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+function attachPengumumanEvents(){
+  const addBtn = document.getElementById('addAnnBtn');
+  if(addBtn) addBtn.onclick = async ()=>{
+    const title = document.getElementById('annTitle').value.trim();
+    const message = document.getElementById('annMessage').value.trim();
+    if(!title && !message){ showToast('Isi judul atau isi pengumuman dulu'); return; }
+    const item = { id: uid('a'), title, message, group: document.getElementById('annGroup').value,
+      until: document.getElementById('annUntil').value || '', pinned: document.getElementById('annPinned').checked,
+      createdAt: new Date().toISOString() };
+    addBtn.disabled = true;
+    const ok = await saveAnnouncements(list=>{ list.push(item); return list; });
+    render(); showToast(ok ? 'Pengumuman diterbitkan' : 'Gagal menyimpan, coba lagi');
+  };
+  document.querySelectorAll('[data-ann-del]').forEach(el=>{
+    el.onclick = async ()=>{
+      if(!confirm('Hapus pengumuman ini?')) return;
+      const id = el.dataset.annDel;
+      const ok = await saveAnnouncements(list=> list.filter(a=>a.id!==id));
+      render(); showToast(ok ? 'Pengumuman dihapus' : 'Gagal menghapus');
+    };
+  });
+  document.querySelectorAll('[data-ann-pin]').forEach(el=>{
+    el.onclick = async ()=>{
+      const id = el.dataset.annPin;
+      await saveAnnouncements(list=> list.map(a=> a.id===id ? {...a, pinned: !a.pinned} : a));
+      render();
+    };
+  });
+}
+
+/* ================= Mode Ramadhan (admin) ================= */
+function renderRamadhanSettingsCard(){
+  const r = state.ramadhan || {};
+  const activeNow = isRamadhanToday();
+  return `
+  <div class="card" style="max-width:440px;">
+    <h3 style="margin-top:0;font-size:16px;">🌙 Mode Ramadhan</h3>
+    <p class="muted" style="margin:0 0 12px;line-height:1.55;">Saat aktif, amaliyah bertanda 🌙 (khusus Ramadhan) muncul di ceklis selama periode di bawah, dan amaliyah bertanda ⏸ diliburkan. Nilai otomatis menyesuaikan. Atur amaliyahnya di tab <b>Amaliyah</b>.</p>
+    <label class="check-row" for="ramEnabled"><input type="checkbox" id="ramEnabled" ${r.enabled?'checked':''}> Aktifkan Mode Ramadhan</label>
+    <div class="row" style="gap:10px;flex-wrap:wrap;">
+      <div class="field" style="flex:1;min-width:150px;"><label>1 Ramadhan</label><input type="date" id="ramStart" value="${r.start||''}"></div>
+      <div class="field" style="flex:1;min-width:150px;"><label>Hari terakhir Ramadhan</label><input type="date" id="ramEnd" value="${r.end||''}"></div>
+    </div>
+    <p class="muted" style="margin:0 0 12px;">Sesuaikan tanggal dengan penetapan resmi Kemenag. Status: ${activeNow?'<b style="color:var(--teal-dark);">sedang berlangsung</b>':(r.enabled?'aktif, menunggu periode':'nonaktif')}.</p>
+    <button class="btn btn-primary btn-block" id="saveRamadhanBtn">Simpan Mode Ramadhan</button>
+  </div>`;
+}
+function renderRamadhanTaskHelp(){
+  const r = state.ramadhan || {};
+  const nRam = state.tasks.filter(t=>t.ramadhanOnly).length;
+  return `<div class="card ramadhan-card">
+    <div style="font-weight:700;margin-bottom:4px;">🌙 Mode Ramadhan ${isRamadhanToday()?'— sedang berlangsung':(r.enabled?`— aktif ${r.start?fmtDayShort(r.start):''} s.d. ${r.end?fmtDayShort(r.end):''}`:'— nonaktif')}</div>
+    <p class="muted" style="margin:0 0 10px;line-height:1.5;">Tombol 🌙 di tiap amaliyah = tampil <b>hanya</b> saat Ramadhan. Tombol ⏸ = amaliyah reguler <b>diliburkan</b> selama Ramadhan. Aktifkan & atur tanggalnya di menu Pengaturan. Saat ini ada ${nRam} amaliyah khusus Ramadhan.</p>
+    <button class="btn btn-ghost btn-sm" id="addRamadhanPackBtn">+ Tambahkan paket amaliyah Ramadhan (Banin & Banat)</button>
+  </div>`;
+}
+async function addRamadhanPack(){
+  let added = 0;
+  ['banin','banat'].forEach(g=>{
+    RAMADHAN_PACK.forEach(p=>{
+      if(state.tasks.some(t=>t.group===g && t.name.toLowerCase()===p.name.toLowerCase())) return;
+      const t = {id:uid('t'), name:p.name, group:g, ramadhanOnly:true};
+      if(g==='banat' && p.haid) t.excludedDuringHaid = true;
+      state.tasks.push(t); added++;
+    });
+  });
+  await storeSet('tasks', state.tasks);
+  render();
+  showToast(added ? `${added} amaliyah Ramadhan ditambahkan` : 'Paket Ramadhan sudah ada');
+}
+async function toggleTaskFlag(id, flag){
+  const t = state.tasks.find(x=>x.id===id); if(!t) return;
+  t[flag] = !t[flag];
+  if(flag==='ramadhanOnly' && t.ramadhanOnly) t.pauseInRamadhan = false;
+  if(flag==='pauseInRamadhan' && t.pauseInRamadhan) t.ramadhanOnly = false;
+  await storeSet('tasks', state.tasks);
+  render();
+  showToast(flag==='ramadhanOnly' ? (t.ramadhanOnly?'Ditandai khusus Ramadhan 🌙':'Tanda khusus Ramadhan dilepas') : (t.pauseInRamadhan?'Amaliyah ini diliburkan saat Ramadhan':'Amaliyah ini tetap berlaku saat Ramadhan'));
+}
+
+/* ================= Rekap Menyeluruh (grafik) ================= */
+function overviewKeys(period, from, to){
+  const today = todayKey();
+  let keys = [];
+  if(period==='7') keys = keysForRange(addDaysIso(today,-6), today);
+  else if(period==='30') keys = keysForRange(addDaysIso(today,-29), today);
+  else if(period==='bulan') keys = keysForPeriod('bulanan', currentYm());
+  else if(period==='bulanlalu'){ const d=new Date(); d.setDate(1); d.setMonth(d.getMonth()-1); keys = keysForPeriod('bulanan', `${d.getFullYear()}-${pad(d.getMonth()+1)}`); }
+  else if(period==='custom' && from && to) keys = keysForRange(from<=to?from:to, from<=to?to:from);
+  return clipKeysToAppStart(keys);
+}
+async function computeOverview(keys, group){
+  const [chk, udz] = await Promise.all([
+    Promise.all(keys.map(k=> storeGet(checklistKey(k)))),
+    Promise.all(keys.map(k=> storeGet(udzurKey(k))))
+  ]);
+  const students = state.students.filter(s=> group==='all' || s.group===group);
+  const perStudent = {};
+  const perTask = {}; // per nama amaliyah (digabung Banin+Banat bila "Semua")
+  const trend = { banin:[], banat:[] };
+  const weekday = Array.from({length:7}, ()=>({done:0, req:0}));
+  const hours = { 'Dini hari (00–04)':0, 'Pagi (04–10)':0, 'Siang (10–15)':0, 'Sore (15–18)':0, 'Malam (18–24)':0 };
+  let lateCount = 0, totalEntries = 0;
+  students.forEach(s=>{ perStudent[s.id] = { id:s.id, name:s.name, group:s.group, kelas:s.kelas||'', done:0, req:0, daysFilled:0, fullDays:0, lastFilled:'' }; });
+  keys.forEach((k,i)=>{
+    const obj = chk[i]||{}, uo = udz[i]||{};
+    const dow = (new Date(k+'T00:00:00').getDay()+6)%7; // 0=Senin
+    const dayAgg = { banin:{done:0,req:0}, banat:{done:0,req:0} };
+    students.forEach(s=>{
+      const tasks = tasksByGroup(s.group, k);
+      const ud = !!uo[s.id];
+      const ent = obj[s.id] || {};
+      const ps = perStudent[s.id];
+      let d=0, r=0;
+      tasks.forEach(t=>{
+        if(ud && t.excludedDuringHaid) return;
+        r++;
+        const key = group==='all' ? t.name.trim().toLowerCase() : t.id;
+        const pt = perTask[key] || (perTask[key] = { name:t.name, done:0, max:0, ramadhan: !!t.ramadhanOnly });
+        pt.max++;
+        if(ent[t.id]){
+          d++; pt.done++; totalEntries++;
+          const e = ent[t.id];
+          if(e.late) lateCount++;
+          else if(e.time){
+            const h = new Date(e.time).getHours();
+            const b = h<4?'Dini hari (00–04)':h<10?'Pagi (04–10)':h<15?'Siang (10–15)':h<18?'Sore (15–18)':'Malam (18–24)';
+            hours[b]++;
+          }
+        }
+      });
+      ps.done += d; ps.req += r;
+      if(Object.keys(ent).length>0){ ps.daysFilled++; if(k>ps.lastFilled) ps.lastFilled = k; }
+      if(r>0 && d>=r) ps.fullDays++;
+      dayAgg[s.group].done += d; dayAgg[s.group].req += r;
+      weekday[dow].done += d; weekday[dow].req += r;
+    });
+    ['banin','banat'].forEach(g=>{
+      if(group!=='all' && group!==g) return;
+      const a = dayAgg[g];
+      trend[g].push({ date:k, pct: a.req ? Math.round(a.done/a.req*1000)/10 : 0 });
+    });
+  });
+  const rows = Object.values(perStudent).map(p=>({ ...p, pct: p.req ? Math.round(p.done/p.req*1000)/10 : 0 }));
+  rows.sort((a,b)=> b.pct-a.pct || a.name.localeCompare(b.name));
+  const tasksArr = Object.values(perTask).map(t=>({ ...t, pct: t.max ? Math.round(t.done/t.max*1000)/10 : 0 })).sort((a,b)=> b.pct-a.pct || a.name.localeCompare(b.name));
+  const sumDone = rows.reduce((x,r)=>x+r.done,0), sumReq = rows.reduce((x,r)=>x+r.req,0);
+  const groupAvgOf = g=>{ const rr = rows.filter(r=>r.group===g); const d=rr.reduce((x,r)=>x+r.done,0), q=rr.reduce((x,r)=>x+r.req,0); return q? Math.round(d/q*1000)/10 : null; };
+  return {
+    keys, group, rows, tasks: tasksArr, trend,
+    weekday: weekday.map((w,i)=>({ label:['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Ahad'][i], pct: w.req? Math.round(w.done/w.req*1000)/10 : null })),
+    hours: Object.entries(hours).map(([label,n])=>({label,n})),
+    lateCount, totalEntries,
+    avgPct: sumReq ? Math.round(sumDone/sumReq*1000)/10 : 0,
+    never: rows.filter(r=>r.daysFilled===0),
+    rare: rows.filter(r=>r.daysFilled>0 && keys.length && r.daysFilled/keys.length < 0.5).sort((a,b)=>a.daysFilled-b.daysFilled || a.name.localeCompare(b.name)),
+    active: rows.filter(r=>r.daysFilled>0).length,
+    dist: gradeDistribution(rows),
+    banin: groupAvgOf('banin'), banat: groupAvgOf('banat')
+  };
+}
+function hbarChart(items, opts){
+  // items: [{label, value(0-100 atau angka), tip}] ; opts.max (default 100), opts.suffix
+  const max = (opts && opts.max) || 100, suf = (opts && opts.suffix!==undefined) ? opts.suffix : '%';
+  if(!items.length) return '<div class="empty">Belum ada data.</div>';
+  return `<div class="hbar-chart">${items.map(it=>{
+    const v = it.value===null ? 0 : it.value;
+    const w = max ? Math.max(0, Math.min(100, v/max*100)) : 0;
+    return `<div class="hbar-row" title="${escapeHtml(it.tip||'')}">
+      <div class="hbar-label">${escapeHtml(it.label)}</div>
+      <div class="hbar-track"><div class="hbar-fill ${it.cls||''}" style="width:${w}%;"></div></div>
+      <div class="hbar-val">${it.value===null?'–':v+suf}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+function vbarChart(items, opts){
+  const max = Math.max(1, ...(items.map(i=>i.value||0)), (opts&&opts.max)||0);
+  const suf = (opts && opts.suffix!==undefined) ? opts.suffix : '';
+  return `<div class="vbar-chart">${items.map(it=>{
+    const h = Math.max(0, Math.min(100, (it.value||0)/max*100));
+    return `<div class="vbar-col" title="${escapeHtml(it.tip||(it.label+': '+(it.value===null?'–':it.value+suf)))}">
+      <div class="vbar-val">${it.value===null?'–':it.value+suf}</div>
+      <div class="vbar-track"><div class="vbar-fill" style="height:${h}%;"></div></div>
+      <div class="vbar-label">${escapeHtml(it.label)}</div>
+    </div>`;
+  }).join('')}</div>`;
+}
+function overviewWaText(o, label){
+  const L = ['REKAP MENYELURUH AMALIYAH HARIAN', SCHOOL_NAME, `Periode: ${label}${o.group!=='all'?' — '+(o.group==='banin'?'Banin':'Banat'):''}`, ''];
+  L.push(`Rata-rata keterlaksanaan: ${o.avgPct}% (${gradeLetter(o.avgPct)})`);
+  L.push(`Santri yang mencatat: ${o.active} dari ${o.rows.length}`);
+  if(o.group==='all') L.push(`Banin: ${o.banin===null?'-':o.banin+'%'} · Banat: ${o.banat===null?'-':o.banat+'%'}`);
+  L.push('', 'Amaliyah paling sering dikerjakan:');
+  o.tasks.slice(0,3).forEach((t,i)=> L.push(`${i+1}. ${t.name} (${t.pct}%)`));
+  L.push('', 'Amaliyah paling jarang dikerjakan:');
+  o.tasks.slice().reverse().slice(0,3).forEach((t,i)=> L.push(`${i+1}. ${t.name} (${t.pct}%)`));
+  L.push('', `Belum pernah mencatat (${o.never.length}):`);
+  L.push(o.never.length ? o.never.map(r=>'- '+r.name).join('\n') : '- (tidak ada)');
+  if(o.rare.length){ L.push('', `Jarang mencatat (< separuh hari) (${o.rare.length}):`); o.rare.forEach(r=> L.push(`- ${r.name} (${r.daysFilled}/${o.keys.length} hari)`)); }
+  L.push('', GRADE_SCALE_TEXT);
+  return L.join('\n');
+}
+const OV_PERIODS = [['7','7 hari terakhir'],['30','30 hari terakhir'],['bulan','Bulan ini'],['bulanlalu','Bulan lalu'],['custom','Pilih tanggal']];
+function renderAdminRekapMenyeluruh(){
+  const f = state.ovFilter || (state.ovFilter = { period:'30', group:'all', from: addDaysIso(todayKey(),-13), to: todayKey() });
+  const filters = `
+  <div class="card ov-filters">
+    <div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end;">
+      <div class="field" style="min-width:170px;flex:1;"><label>Periode</label>
+        <select id="ovPeriod">${OV_PERIODS.map(([v,l])=>`<option value="${v}" ${f.period===v?'selected':''}>${l}</option>`).join('')}</select></div>
+      ${f.period==='custom'?`
+      <div class="field" style="min-width:140px;"><label>Dari</label><input type="date" id="ovFrom" value="${f.from}" max="${todayKey()}"></div>
+      <div class="field" style="min-width:140px;"><label>Sampai</label><input type="date" id="ovTo" value="${f.to}" max="${todayKey()}"></div>`:''}
+      <div class="field" style="min-width:140px;flex:1;"><label>Kelompok</label>
+        <select id="ovGroup"><option value="all" ${f.group==='all'?'selected':''}>Semua</option><option value="banin" ${f.group==='banin'?'selected':''}>Banin</option><option value="banat" ${f.group==='banat'?'selected':''}>Banat</option></select></div>
+      <div class="field"><button class="btn btn-primary" id="ovLoadBtn">Tampilkan</button></div>
+    </div>
+  </div>`;
+  const o = state.ovResult;
+  if(state.ovLoading || !o) return `<div class="section-title">Rekap Menyeluruh</div>${filters}<div class="card"><div class="empty">${state.ovLoading?'Menghitung rekap…':'Pilih periode lalu tekan Tampilkan.'}</div></div>`;
+  if(!o.keys.length) return `<div class="section-title">Rekap Menyeluruh</div>${filters}<div class="card"><div class="empty">Tidak ada hari dalam periode ini (mungkin sebelum tanggal mulai aplikasi).</div></div>`;
+  const label = o.keys.length===1 ? fmtDayLong(o.keys[0]) : fmtRangeLabel(o.keys[0], o.keys[o.keys.length-1]);
+  const tile = (big, small, cls)=> `<div class="kpi ${cls||''}"><div class="kpi-big">${big}</div><div class="kpi-small">${small}</div></div>`;
+  const most = o.tasks.slice(0,3), least = o.tasks.slice().reverse().slice(0,3);
+  const fmtLast = r=> r.lastFilled ? fmtDayShort(r.lastFilled) : '–';
+  const hourMax = Math.max(1, ...o.hours.map(h=>h.n));
+  return `
+  <div class="section-title">Rekap Menyeluruh</div>
+  ${filters}
+  <div class="row between" style="flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+    <div class="muted">Periode: <b>${label}</b> · ${o.keys.length} hari · ${o.rows.length} santri${o.group!=='all'?' ('+(o.group==='banin'?'Banin':'Banat')+')':''}</div>
+    <div class="row" style="gap:8px;">
+      <button class="btn btn-ghost btn-sm" id="ovCopyWaBtn">📋 Salin ringkasan (WA)</button>
+      <button class="btn btn-ghost btn-sm" id="ovExcelBtn">⬇️ Excel</button>
+    </div>
+  </div>
+  <div class="kpi-grid">
+    ${tile(o.avgPct+'%', `Rata-rata keterlaksanaan (Nilai ${gradeLetter(o.avgPct)})`)}
+    ${tile(`${o.active}/${o.rows.length}`, 'Santri yang pernah mencatat')}
+    ${tile(o.never.length, 'Santri belum pernah mencatat', o.never.length?'warn':'')}
+    ${tile(o.rare.length, 'Santri jarang mencatat (< separuh hari)', o.rare.length?'warn':'')}
+  </div>
+  ${o.group==='all'?`<div class="kpi-grid two">
+    ${tile(o.banin===null?'–':o.banin+'%', 'Rata-rata Banin')}
+    ${tile(o.banat===null?'–':o.banat+'%', 'Rata-rata Banat')}
+  </div>`:''}
+
+  <div class="ov-grid">
+    <div class="card">
+      <h3 class="ov-h">Amaliyah paling sering → paling jarang dikerjakan</h3>
+      <p class="muted ov-sub">Persentase hari ketika amaliyah itu dicentang, dari seluruh santri${o.group==='all'?' (Banin & Banat digabung per nama amaliyah)':''}.</p>
+      ${hbarChart(o.tasks.map(t=>({label:(t.ramadhan?'🌙 ':'')+t.name, value:t.pct, tip:`${t.name}: ${t.pct}% (${t.done} dari ${t.max})`})))}
+      <div class="ov-insight">✅ Paling sering: <b>${escapeHtml(fmtAmalList(most))}</b><br>⚠️ Paling jarang: <b>${escapeHtml(fmtAmalList(least))}</b></div>
+    </div>
+    <div class="card">
+      <h3 class="ov-h">Tren keterlaksanaan harian</h3>
+      <p class="muted ov-sub">Persentase amaliyah yang terlaksana setiap hari.</p>
+      ${renderTrendChart(o.trend.banin, o.trend.banat)}
+    </div>
+    <div class="card">
+      <h3 class="ov-h">Keaktifan menurut hari</h3>
+      <p class="muted ov-sub">Rata-rata keterlaksanaan per hari dalam pekan — terlihat hari apa santri paling sering terlewat.</p>
+      ${vbarChart(o.weekday.map(w=>({label:w.label.slice(0,3), value:w.pct, tip:`${w.label}: ${w.pct===null?'tidak ada data':w.pct+'%'}`})), {max:100, suffix:'%'})}
+    </div>
+    <div class="card">
+      <h3 class="ov-h">Sebaran nilai santri</h3>
+      <p class="muted ov-sub">${GRADE_SCALE_TEXT}</p>
+      ${vbarChart(['A','B','C','D'].map(g=>({label:'Nilai '+g, value:o.dist[g], tip:`Nilai ${g} (${GRADE_RANGE[g]}): ${o.dist[g]} santri`})), {suffix:''})}
+    </div>
+    <div class="card">
+      <h3 class="ov-h">Waktu orang tua mengisi</h3>
+      <p class="muted ov-sub">Jumlah centang menurut jam pengisian${o.lateCount?` · ${o.lateCount} centang diisi susulan`:''}.</p>
+      ${hbarChart(o.hours.map(h=>({label:h.label, value:h.n, tip:`${h.label}: ${h.n} centang`})), {max:hourMax, suffix:''})}
+    </div>
+    <div class="card">
+      <h3 class="ov-h">🏆 Paling konsisten</h3>
+      <p class="muted ov-sub">5 santri dengan keterlaksanaan tertinggi.</p>
+      ${o.rows.filter(r=>r.done>0).slice(0,5).map((r,i)=>`<div class="srow"><div class="rank-badge ${i===0?'gold':''}">${rankBadge(i)}</div><div class="sname">${escapeHtml(r.name)}</div>${gradePill(r.pct)}</div>`).join('') || '<div class="empty">Belum ada data.</div>'}
+    </div>
+  </div>
+
+  <div class="section-title">🚫 Belum pernah mencatat sama sekali (${o.never.length})</div>
+  <div class="card">
+    ${o.never.length? `<div class="name-chips">${o.never.map(r=>`<span class="name-chip">${escapeHtml(r.name)}<small>${r.group==='banin'?'Banin':'Banat'}${r.kelas?' · '+escapeHtml(r.kelas):''}</small></span>`).join('')}</div>
+    <p class="muted" style="margin:10px 0 0;">Santri ini tidak punya satu pun centang selama periode. Kemungkinan orang tua belum login, lupa password, atau belum paham cara mengisi.</p>` : '<div class="empty">Alhamdulillah, semua santri pernah mencatat di periode ini.</div>'}
+  </div>
+
+  <div class="section-title">⚠️ Jarang mencatat — kurang dari separuh hari (${o.rare.length})</div>
+  <div class="card">
+    ${o.rare.length? o.rare.map(r=>`<div class="srow"><div class="sname">${escapeHtml(r.name)} <span class="muted" style="font-size:12px;">${r.group==='banin'?'Banin':'Banat'}</span></div><div class="muted" style="font-size:12.5px;white-space:nowrap;">${r.daysFilled}/${o.keys.length} hari · terakhir ${fmtLast(r)}</div></div>`).join('') : '<div class="empty">Tidak ada.</div>'}
+  </div>
+
+  <div class="section-title">Rekap per santri</div>
+  <div class="card" style="overflow-x:auto;">
+    <table class="ov-table">
+      <thead><tr><th>#</th><th>Nama</th><th>Kelompok</th><th>Hari mengisi</th><th>Hari lengkap</th><th>Terlaksana</th><th>Nilai</th><th>Terakhir mengisi</th></tr></thead>
+      <tbody>${o.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${escapeHtml(r.name)}</td><td>${r.group==='banin'?'Banin':'Banat'}</td><td>${r.daysFilled}/${o.keys.length}</td><td>${r.fullDays}</td><td>${r.done}/${r.req}</td><td>${gradePill(r.pct)}</td><td>${fmtLast(r)}</td></tr>`).join('')}</tbody>
+    </table>
+  </div>`;
+}
+async function loadOverview(){
+  const f = state.ovFilter;
+  state.ovLoading = true; render();
+  try{
+    const keys = overviewKeys(f.period, f.from, f.to);
+    state.ovResult = await computeOverview(keys, f.group);
+  }catch(e){ console.error('overview error', e); showToast('Gagal memuat rekap, periksa internet'); state.ovResult = null; }
+  state.ovLoading = false;
+  if(state.adminTab==='rekapall') render();
+}
+function attachRekapMenyeluruhEvents(){
+  const f = state.ovFilter;
+  const per = document.getElementById('ovPeriod');
+  if(per) per.onchange = ()=>{ f.period = per.value; render(); };
+  const btn = document.getElementById('ovLoadBtn');
+  if(btn) btn.onclick = ()=>{
+    f.group = document.getElementById('ovGroup').value;
+    if(f.period==='custom'){ f.from = document.getElementById('ovFrom').value || f.from; f.to = document.getElementById('ovTo').value || f.to; }
+    loadOverview();
+  };
+  const wa = document.getElementById('ovCopyWaBtn');
+  if(wa) wa.onclick = async ()=>{
+    const o = state.ovResult; if(!o) return;
+    const label = fmtRangeLabel(o.keys[0], o.keys[o.keys.length-1]);
+    const ok = await copyToClipboard(overviewWaText(o, label));
+    showToast(ok ? 'Ringkasan disalin, tinggal tempel di WA' : 'Gagal menyalin');
+  };
+  const xl = document.getElementById('ovExcelBtn');
+  if(xl) xl.onclick = ()=>{
+    const o = state.ovResult; if(!o) return;
+    if(typeof XLSX==='undefined'){ showToast('Modul Excel belum termuat'); return; }
+    const wb = XLSX.utils.book_new();
+    const s1 = o.rows.map((r,i)=>({No:i+1, Nama:r.name, Kelompok:r.group==='banin'?'Banin':'Banat', Kelas:r.kelas, 'Hari mengisi':r.daysFilled, 'Jumlah hari':o.keys.length, 'Hari lengkap':r.fullDays, Terlaksana:r.done, Target:r.req, 'Persen':r.pct, Nilai:gradeLetter(r.pct), 'Terakhir mengisi':r.lastFilled||'-'}));
+    const s2 = o.tasks.map((t,i)=>({No:i+1, Amaliyah:t.name, Dicentang:t.done, Kemungkinan:t.max, Persen:t.pct}));
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s1), 'Per Santri');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(s2), 'Per Amaliyah');
+    XLSX.writeFile(wb, `Rekap-Menyeluruh-${o.keys[0]}-sd-${o.keys[o.keys.length-1]}.xlsx`);
+  };
+  if(!state.ovResult && !state.ovLoading) loadOverview();
+}
+
 /* ---------------- Boot ---------------- */
-initApp();
+async function refreshParentData(){
+  if(state.screen!=='parent' || !state.selectedChildId) return;
+  await loadTodayChecklist();
+  if(state.ceklisDay==='yesterday' && canFillYesterday()) await loadDayChecklist(yesterdayKey());
+  const ann = await storeGet('announcements'); if(ann) state.announcements = ann;
+  render();
+}
+window.addEventListener('online', ()=> flushPendingWrites(false));
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState!=='visible') return;
+  flushPendingWrites(false);
+  refreshParentData();
+});
+initApp().then(()=>{ updatePendingBadge(); flushPendingWrites(false); });
 </script>
 
 <!-- PWA: registrasi service worker (auto-update mengikuti isi repo GitHub) -->
