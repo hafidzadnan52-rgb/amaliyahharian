@@ -16,7 +16,7 @@
 <link rel="icon" href="icon-192.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
   :root{
@@ -172,7 +172,11 @@
   .day-switch{display:flex;gap:6px;background:var(--surface-alt);padding:4px;border-radius:100px;margin:0 0 14px;}
   .day-switch button{flex:1;border:none;background:transparent;border-radius:100px;padding:8px 10px;font-family:inherit;font-weight:700;font-size:13.5px;color:var(--ink-soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.25;}
   .day-switch button span{font-weight:500;font-size:11.5px;}
-  .day-switch button.active{background:var(--teal);color:#fff;}
+  .day-switch button.active,.day-switch .day-pick.active{background:var(--teal);color:#fff;}
+  .day-switch .day-pick{flex:1;position:relative;margin:0;border-radius:100px;padding:8px 10px;font-weight:700;font-size:13.5px;color:var(--ink-soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.25;}
+  .day-switch .day-pick span{font-weight:500;font-size:11.5px;}
+  .day-switch .day-pick{white-space:nowrap;text-transform:none;letter-spacing:0;}
+  .day-switch .day-pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0;border:none;}
   .late-banner,.ramadhan-banner,.warn-banner{border-radius:var(--radius-s);padding:11px 14px;font-size:13.5px;line-height:1.5;margin-bottom:14px;}
   .late-banner{background:var(--gold-soft);border:1px solid #E6D3A3;}
   .ramadhan-banner{background:#1B4438;color:#F2F0E4;}
@@ -253,6 +257,184 @@
   .tabbar-item:hover{background:var(--surface-alt);}
   .tabbar-item.active{background:var(--teal-dark);color:#fff;border-color:var(--teal-dark);}
   #menuToggle{display:none;}
+
+/* =====================================================================
+   TEMA BARU — modern & elegan (hanya tampilan; logika tidak berubah)
+   ===================================================================== */
+:root{
+  --bg:#F5F3EC; --surface:#FFFFFF; --surface-alt:#F0EDE3;
+  --ink:#16211C; --ink-soft:#5F6B64; --line:#E6E1D3;
+  --teal:#1F6B55; --teal-dark:#0F3D31; --teal-soft:#E3F0EA;
+  --gold:#C29A3A; --gold-soft:#F8EED6;
+  --red:#B4493E; --red-soft:#F8E6E2;
+  --radius-s:12px; --radius-m:20px;
+  --shadow-1:0 1px 2px rgba(15,61,49,.04), 0 4px 14px rgba(15,61,49,.05);
+  --shadow-2:0 2px 6px rgba(15,61,49,.06), 0 14px 34px rgba(15,61,49,.10);
+  --font-ui:'Plus Jakarta Sans','Inter',system-ui,sans-serif;
+  --grad-brand:linear-gradient(135deg,#0F3D31 0%,#1F6B55 55%,#2E8A6E 100%);
+}
+html{-webkit-tap-highlight-color:transparent;}
+body{
+  font-family:var(--font-ui);
+  background:
+    radial-gradient(1200px 500px at 100% -10%, rgba(194,154,58,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 0%, rgba(31,107,85,.10), transparent 55%),
+    var(--bg);
+  background-attachment:fixed;
+}
+h1,h2,h3,.display{letter-spacing:-0.015em;}
+.btn,.tabbar-item,.sidebar-item,input[type=text],input[type=password],input[type=month],input[type=date],input[type=number],select,textarea{font-family:var(--font-ui);}
+
+/* Topbar */
+.topbar{
+  background:var(--grad-brand);
+  padding:calc(12px + env(safe-area-inset-top)) 16px 14px;
+  position:relative; overflow:hidden;
+  box-shadow:0 1px 0 rgba(194,154,58,.55);
+}
+.topbar::after{
+  content:""; position:absolute; right:-40px; top:-60px; width:220px; height:220px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.10), transparent 65%); pointer-events:none;
+}
+.topbar .brand{flex-direction:row;align-items:center;gap:10px;}
+.topbar .tb-logo{width:36px;height:36px;border-radius:12px;background:#fff;padding:4px;object-fit:contain;flex-shrink:0;box-shadow:0 2px 8px rgba(0,0,0,.18);}
+.topbar .brand-text{display:flex;flex-direction:column;min-width:0;}
+.topbar .brand .kicker{font-size:11px;color:rgba(255,255,255,.72);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.topbar .brand .title{font-size:17px;color:#fff;}
+.topbar button{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.08);backdrop-filter:blur(6px);font-weight:600;}
+.topbar button:hover{background:rgba(255,255,255,.18);}
+
+/* Tab bar */
+.tabbar{
+  background:rgba(255,255,255,.82); backdrop-filter:saturate(1.4) blur(14px); -webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-bottom:1px solid rgba(230,225,211,.8); padding:10px 12px; gap:8px;
+  box-shadow:0 6px 18px rgba(15,61,49,.05);
+}
+.tabbar-item{border:1px solid transparent;background:var(--surface-alt);color:var(--ink-soft);padding:9px 16px;font-size:13.5px;transition:all .18s ease;}
+.tabbar-item:hover{background:#E8E4D8;color:var(--ink);}
+.tabbar-item.active{background:var(--grad-brand);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(15,61,49,.25);}
+
+/* Layout & cards */
+.wrap{padding:20px 16px 110px;}
+.card{border:1px solid rgba(230,225,211,.7);border-radius:var(--radius-m);box-shadow:var(--shadow-1);padding:18px;}
+.section-title{
+  font-size:11.5px;font-weight:800;color:var(--teal-dark);text-transform:uppercase;letter-spacing:.08em;
+  margin:26px 0 10px;display:flex;align-items:center;gap:8px;
+}
+.section-title::before{content:"";width:16px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold),#E2C77E);flex-shrink:0;}
+.muted{color:var(--ink-soft);}
+
+/* Buttons & inputs */
+.btn{min-height:44px;padding:11px 20px;font-weight:700;letter-spacing:.01em;transition:transform .12s ease, box-shadow .18s ease, background .18s ease;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--grad-brand);box-shadow:0 6px 16px rgba(15,61,49,.22);}
+.btn-primary:hover{background:var(--grad-brand);box-shadow:0 8px 22px rgba(15,61,49,.30);filter:brightness(1.05);}
+.btn-ghost{background:#fff;border:1px solid var(--line);color:var(--teal-dark);}
+.btn-ghost:hover{background:var(--teal-soft);border-color:#CFE3D9;}
+.btn-sm{min-height:36px;padding:7px 14px;}
+input[type=text],input[type=password],input[type=month],input[type=date],input[type=number],select,textarea{
+  border-radius:14px;border:1.5px solid var(--line);background:#FDFCF9;padding:12px 14px;font-size:15px;transition:border-color .15s, box-shadow .15s, background .15s;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 4px rgba(31,107,85,.12);}
+label{font-size:12.5px;font-weight:700;color:var(--ink-soft);}
+.check-row input{width:18px;height:18px;}
+
+/* Login */
+.login-hero{padding:52px 0 24px;}
+.login-logo{width:84px;height:84px;padding:10px;background:#fff;border-radius:26px;box-shadow:var(--shadow-2);margin-bottom:16px;}
+.login-hero .school{font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-size:11px;}
+.login-hero .display{font-size:30px;color:var(--teal-dark);}
+.login-hero + .card{box-shadow:var(--shadow-2);padding:22px;}
+
+/* Greeting */
+.greet-card{
+  background:var(--grad-brand);border-radius:24px;padding:20px 20px 22px;position:relative;overflow:hidden;
+  box-shadow:0 12px 30px rgba(15,61,49,.25);
+}
+.greet-card::before{
+  content:"☾"; position:absolute; right:14px; top:-6px; font-size:96px; line-height:1; color:rgba(255,255,255,.08); font-family:serif;
+}
+.greet-card::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:4px; background:linear-gradient(90deg,var(--gold),#E9D293,var(--gold));
+}
+.greet-card .g1{font-size:20px;position:relative;}
+.greet-card .g2{position:relative;color:rgba(255,255,255,.86);}
+
+/* Day switch */
+.day-switch{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-1);padding:5px;gap:4px;}
+.day-switch button,.day-switch .day-pick{transition:all .18s ease;}
+.day-switch button.active,.day-switch .day-pick.active{background:var(--grad-brand);box-shadow:0 4px 12px rgba(15,61,49,.25);}
+
+/* Banners */
+.honesty-banner{background:linear-gradient(135deg,#FBF3DE,#F8EED6);border:1px solid #EEDDB0;border-radius:18px;}
+.autosave-note{background:#fff;border:1px dashed #BFD9CD;border-radius:18px;color:var(--teal-dark);}
+.late-banner{background:linear-gradient(135deg,#FBF3DE,#F8EED6);border:1px solid #EEDDB0;border-radius:16px;}
+.ramadhan-banner{background:linear-gradient(135deg,#0F3D31,#1F6B55);border-radius:16px;box-shadow:0 8px 20px rgba(15,61,49,.18);}
+.warn-banner{border-radius:16px;}
+.streak-badge{background:linear-gradient(135deg,#FFF6E0,#FCE9C0);border:1px solid #F0D493;color:#7A5A12;box-shadow:var(--shadow-1);}
+.teladan-banner{border-radius:18px;}
+
+/* Daily progress */
+.day-progress{height:10px;border-radius:10px;background:var(--surface-alt);overflow:hidden;margin:-2px 0 12px;}
+.day-progress > div{height:100%;border-radius:10px;background:linear-gradient(90deg,#1F6B55,#3FA585);transition:width .4s cubic-bezier(.2,.8,.2,1);}
+.day-progress.full > div{background:linear-gradient(90deg,#C29A3A,#E7C670);}
+
+/* Checklist */
+.task-item{padding:14px 4px;gap:14px;border-bottom:1px solid #F0ECE1;cursor:pointer;transition:background .15s ease;}
+.task-item:hover{background:#FAF8F2;}
+.task-item:active{background:#F3F0E6;}
+.chk{width:28px;height:28px;border-radius:9px;border:2px solid #D5CFBE;transition:all .2s cubic-bezier(.2,.8,.2,1);}
+.chk.done{background:var(--grad-brand);border-color:transparent;box-shadow:0 4px 10px rgba(31,107,85,.35);animation:chkPop .28s ease;}
+.chk.done::after{font-size:15px;}
+@keyframes chkPop{0%{transform:scale(.7);}60%{transform:scale(1.12);}100%{transform:scale(1);}}
+.task-label{font-size:15px;font-weight:500;line-height:1.35;}
+.task-label.done{text-decoration:none;color:var(--ink-soft);}
+.task-time{background:var(--teal-soft);color:var(--teal-dark);font-weight:700;font-size:11.5px;padding:3px 9px;border-radius:100px;}
+.cam-btn{width:34px;height:34px;border-radius:11px;}
+
+/* Lists */
+.srow{border-bottom:1px solid #F0ECE1;padding:12px 2px;}
+.srow.clickable{transition:background .15s;}
+.srow.clickable:hover{background:#FAF8F2;}
+.avatar{width:38px;height:38px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13.5px;color:var(--teal-dark);background:linear-gradient(135deg,#E3F0EA,#F8EED6);}
+.sprog{height:8px;border-radius:8px;}
+.sprog > div{background:linear-gradient(90deg,#1F6B55,#3FA585);border-radius:8px;}
+.rank-badge{width:30px;height:30px;}
+.pill{padding:4px 11px;font-weight:700;}
+
+/* Grades */
+.grade-card{background:radial-gradient(400px 160px at 50% 0%, rgba(194,154,58,.12), transparent 70%), #fff;}
+.grade-letter{font-size:64px;background:var(--grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.grade-box{border-radius:16px;border:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.03);}
+.cal-cell{border-radius:9px;}
+.badge-card{border-radius:16px;}
+.badge-card.unlocked{background:linear-gradient(135deg,#E3F0EA,#F8EED6);border-color:#CFE3D9;}
+
+/* Announcements & dashboard */
+.ann-card{border-radius:18px;box-shadow:var(--shadow-1);border:1px solid rgba(230,225,211,.7);border-left:5px solid var(--teal);}
+.ann-card.pinned{border-left-color:var(--gold);background:linear-gradient(135deg,#FFFDF6,#FFF8E8);}
+.kpi{border-radius:18px;box-shadow:var(--shadow-1);border:1px solid rgba(230,225,211,.7);}
+.kpi-big{color:var(--teal-dark);}
+.kpi.warn{background:linear-gradient(135deg,#FCEDEA,#F8E6E2);}
+.kpi.warn .kpi-big{color:var(--red);}
+.hbar-track{height:14px;border-radius:7px;}
+.hbar-fill{background:linear-gradient(90deg,#1F6B55,#3FA585);border-radius:0 7px 7px 0;}
+.vbar-fill{background:linear-gradient(180deg,#3FA585,#1F6B55);border-radius:6px 6px 0 0;}
+.ov-table th{text-transform:uppercase;letter-spacing:.05em;font-size:11px;}
+.ov-table tbody tr:hover{background:#FAF8F2;}
+
+/* Toast & misc */
+.toast{background:rgba(15,61,49,.94);backdrop-filter:blur(8px);bottom:calc(22px + env(safe-area-inset-bottom));padding:12px 22px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:92vw;text-align:center;}
+.detail-panel{border-radius:14px;background:#F7F5EE;}
+.list-edit-row{border-bottom:1px solid #F0ECE1;padding:10px 0;}
+.icon-btn{border-radius:10px;padding:6px 8px;transition:background .15s;}
+.icon-btn:hover{background:var(--surface-alt);}
+.empty{color:var(--ink-soft);}
+.pending-badge{background:linear-gradient(135deg,#C29A3A,#D9B254);}
+
+@media (min-width:900px){
+  .wrap{padding-top:28px;}
+}
 </style>
 </head>
 <body>
@@ -900,7 +1082,7 @@ async function initApp(){
   state.walasAccounts = walasAccounts;
   state.saranList = saranList;
   state.appScriptUrl = appScriptUrl || '';
-  state.featureFlags = Object.assign({leaderboard:false, photo:false, analytics:false, fillYesterday:true}, featureFlags||{});
+  state.featureFlags = Object.assign({leaderboard:false, photo:false, analytics:false, fillYesterday:true, backfillDays:7}, featureFlags||{});
   state.schoolCity = schoolCity || 'Jakarta';
   state.appStartDate = appStartDate || '';
   state.childPasswords = (await storeGet('child-passwords')) || {};
@@ -944,14 +1126,24 @@ async function loadDayChecklist(date){
   return state.dayData;
 }
 function yesterdayKey(){ return addDaysIso(todayKey(), -1); }
-function canFillYesterday(){
-  if(state.featureFlags.fillYesterday===false) return false;
-  const y = yesterdayKey();
-  return !(state.appStartDate && y < state.appStartDate);
+// Isi susulan: orang tua boleh mengisi tanggal-tanggal sebelumnya, maksimal N hari ke belakang (diatur admin)
+function backfillDays(){
+  if(state.featureFlags.fillYesterday===false) return 0;
+  const n = parseInt(state.featureFlags.backfillDays, 10);
+  return isNaN(n) ? 7 : Math.max(0, Math.min(365, n));
 }
-// data ceklis yang sedang dilihat orang tua (hari ini / kemarin)
+function minBackfillDate(){
+  let m = addDaysIso(todayKey(), -backfillDays());
+  if(state.appStartDate && state.appStartDate > m) m = state.appStartDate;
+  return m;
+}
+function canBackfillDate(dk){ return !!dk && dk < todayKey() && backfillDays() > 0 && dk >= minBackfillDate(); }
+function canFillYesterday(){ return canBackfillDate(yesterdayKey()); }
+function backfillTarget(){ return (state.ceklisDate && canBackfillDate(state.ceklisDate)) ? state.ceklisDate : null; }
+// data ceklis yang sedang dilihat orang tua (hari ini / tanggal sebelumnya)
 function ceklisView(){
-  if(state.ceklisDay==='yesterday' && canFillYesterday() && state.dayData && state.dayData.date===yesterdayKey()){
+  const bt = backfillTarget();
+  if(bt && state.dayData && state.dayData.date===bt){
     return { date: state.dayData.date, isToday:false, checklist: state.dayData.checklist, udzur: state.dayData.udzur };
   }
   return { date: todayKey(), isToday:true, checklist: state.todayChecklist, udzur: state.todayUdzur };
@@ -1881,7 +2073,7 @@ function saveResultToast(res){
 async function ensureTodayFresh(){
   if(state.todayLoadedFor !== todayKey()){
     await loadTodayChecklist();
-    if(state.dayData && state.dayData.date !== yesterdayKey()) state.dayData = null;
+    if(state.ceklisDate && !canBackfillDate(state.ceklisDate)){ state.ceklisDate = null; state.dayData = null; }
     return false;
   }
   return true;
@@ -2138,9 +2330,19 @@ function render(){
   const app = document.getElementById('app');
   if(state.screen==='loading'){ app.innerHTML = `<div class="wrap"><p class="muted" style="padding-top:40px;text-align:center;">Memuat…</p></div>`; return; }
   if(state.screen==='login'){ app.innerHTML = renderLogin(); attachLoginEvents(); return; }
-  if(state.screen==='admin'){ app.innerHTML = renderAdmin(); attachAdminEvents(); return; }
-  if(state.screen==='walas'){ app.innerHTML = renderWalas(); attachWalasEvents(); return; }
-  if(state.screen==='parent'){ app.innerHTML = renderParent(); attachParentEvents(); return; }
+  if(state.screen==='admin'){ app.innerHTML = renderAdmin(); attachAdminEvents(); }
+  if(state.screen==='walas'){ app.innerHTML = renderWalas(); attachWalasEvents(); }
+  if(state.screen==='parent'){ app.innerHTML = renderParent(); attachParentEvents(); }
+  keepActiveTabVisible();
+}
+function keepActiveTabVisible(){
+  const bar = document.getElementById('tabBar');
+  const a = bar && bar.querySelector('.tabbar-item.active');
+  if(!a) return;
+  const left = a.offsetLeft - bar.offsetLeft, right = left + a.offsetWidth;
+  if(left < bar.scrollLeft || right > bar.scrollLeft + bar.clientWidth){
+    bar.scrollLeft = Math.max(0, left - (bar.clientWidth - a.offsetWidth)/2);
+  }
 }
 
 function renderTopbar(){
@@ -2149,8 +2351,11 @@ function renderTopbar(){
   <div class="topbar">
     <button id="menuToggle" aria-label="Menu">☰</button>
     <div class="brand">
-      <div class="kicker">${SCHOOL_NAME}</div>
-      <div class="title">${roleLabel}</div>
+      <img src="${LOGO_DATA_URI}" alt="" class="tb-logo">
+      <div class="brand-text">
+        <div class="kicker">${SCHOOL_NAME}</div>
+        <div class="title">${roleLabel}</div>
+      </div>
     </div>
     <button id="logoutBtn">Keluar</button>
   </div>`;
@@ -2808,8 +3013,13 @@ function renderAdminSettings(){
     </label>
     <label class="check-row" for="ffYesterday" style="margin-top:10px;">
       <input type="checkbox" id="ffYesterday" ${state.featureFlags.fillYesterday!==false?'checked':''}>
-      <span>Isi susulan hari kemarin — orang tua bisa mencentang amaliyah kemarin (ditandai "susulan")</span>
+      <span>Isi susulan tanggal sebelumnya — orang tua bisa mencentang amaliyah hari-hari yang terlewat (ditandai "susulan")</span>
     </label>
+    <div class="field" style="margin:4px 0 0 26px;max-width:260px;">
+      <label>Batas isi susulan (hari ke belakang)</label>
+      <input type="number" id="ffBackfillDays" min="1" max="365" value="${backfillDays()||state.featureFlags.backfillDays||7}" style="width:100%;padding:11px 13px;border-radius:var(--radius-s);border:1px solid var(--line);font-family:inherit;font-size:14.5px;">
+      <div class="muted" style="font-size:12px;margin-top:4px;">Contoh: 7 = orang tua bisa mengisi sampai 7 hari yang lalu.</div>
+    </div>
     <button class="btn btn-primary btn-block" id="saveFeatureFlagsBtn" style="margin-top:14px;">Simpan Pengaturan Fitur</button>
   </div>`;
 }
@@ -3325,7 +3535,8 @@ function attachAdminEvents(){
         leaderboard: document.getElementById('ffLeaderboard').checked,
         photo: document.getElementById('ffPhoto').checked,
         analytics: document.getElementById('ffAnalytics').checked,
-        fillYesterday: document.getElementById('ffYesterday').checked
+        fillYesterday: document.getElementById('ffYesterday').checked,
+        backfillDays: Math.max(1, Math.min(365, parseInt(document.getElementById('ffBackfillDays').value,10) || 7))
       };
       state.featureFlags = flags;
       await storeSet('feature-flags', flags);
@@ -3612,26 +3823,38 @@ function renderParentPilih(group){
   <div class="card">
     ${list.length===0?'<div class="empty">Belum ada data santri.</div>':list.map(s=>`
       <div class="srow clickable" data-pick-child="${s.id}">
+        <div class="avatar">${escapeHtml(s.name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase())}</div>
         <div class="sname">${s.name}</div><div class="muted">›</div>
       </div>`).join('')}
   </div>`;
 }
+function relDayWord(dk){
+  if(dk===todayKey()) return 'hari ini';
+  if(dk===yesterdayKey()) return 'kemarin';
+  return 'tanggal ' + new Date(dk+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long'});
+}
 function renderCeklisDaySwitch(){
-  if(!canFillYesterday()) return '';
+  if(backfillDays()<=0 || !canFillYesterday()) return '';
+  const bt = backfillTarget();
   const y = yesterdayKey();
-  const isY = state.ceklisDay==='yesterday';
+  const isToday = !bt, isY = bt===y, isOther = bt && bt!==y;
   return `<div class="day-switch" role="tablist">
-    <button class="${!isY?'active':''}" data-ceklis-day="today">Hari ini<span>${fmtDayShort(todayKey())}</span></button>
-    <button class="${isY?'active':''}" data-ceklis-day="yesterday">Kemarin (susulan)<span>${fmtDayShort(y)}</span></button>
-  </div>`;
+    <button class="${isToday?'active':''}" data-ceklis-day="${todayKey()}">Hari ini<span>${fmtDayShort(todayKey())}</span></button>
+    <button class="${isY?'active':''}" data-ceklis-day="${y}">Kemarin<span>${fmtDayShort(y)}</span></button>
+    <label class="day-pick ${isOther?'active':''}">Tanggal lain<span>📅 ${isOther?fmtDayShort(bt):'pilih'}</span>
+      <input type="date" id="ceklisDatePicker" min="${minBackfillDate()}" max="${todayKey()}" value="${bt||todayKey()}">
+    </label>
+  </div>
+  <p class="muted" style="margin:-6px 0 14px;font-size:12.5px;">Lupa mengisi? Pilih tanggal sebelumnya (paling jauh ${backfillDays()} hari ke belakang, sejak ${fmtDayShort(minBackfillDate())}). Isian untuk tanggal lalu ditandai "susulan".</p>`;
 }
 function renderParentCeklis(child){
-  const wantYesterday = state.ceklisDay==='yesterday' && canFillYesterday();
-  if(wantYesterday && !(state.dayData && state.dayData.date===yesterdayKey())){
-    return `${childGreeting(child)}${renderCeklisDaySwitch()}<div class="card"><div class="empty">Memuat ceklis kemarin…</div></div>`;
+  const bt = backfillTarget();
+  if(bt && !(state.dayData && state.dayData.date===bt)){
+    return `${childGreeting(child)}${renderCeklisDaySwitch()}<div class="card"><div class="empty">Memuat ceklis ${relDayWord(bt)}…</div></div>`;
   }
   const view = ceklisView();
-  const dayWord = view.isToday ? 'hari ini' : 'kemarin';
+  const dayWord = relDayWord(view.date);
+  const DayWord = dayWord.charAt(0).toUpperCase()+dayWord.slice(1);
   const list = tasksByGroup(child.group, view.date);
   const entries = view.checklist[child.id] || {};
   const streak = state.streakCount || 0;
@@ -3655,18 +3878,19 @@ function renderParentCeklis(child){
   return `
   ${childGreeting(child)}
   ${renderCeklisDaySwitch()}
-  ${!view.isToday?`<div class="late-banner">📝 <b>Mode isi susulan untuk kemarin, ${fmtDayLong(view.date)}.</b> Centang amaliyah yang benar-benar sudah dikerjakan ananda kemarin. Isian ini ditandai "susulan".</div>`:''}
+  ${!view.isToday?`<div class="late-banner">📝 <b>Mode isi susulan: ${fmtDayLong(view.date)}.</b> Centang amaliyah yang benar-benar sudah dikerjakan ananda pada hari itu. Isian ini ditandai "susulan". <a href="#" id="backToTodayLink">Kembali ke hari ini</a></div>`:''}
   ${isRamadhanDate(view.date)?`<div class="ramadhan-banner">🌙 <b>Ramadhan Mubarak!</b> Amaliyah khusus Ramadhan ditandai 🌙 di bawah.</div>`:''}
   ${pendingN?`<div class="warn-banner">⏳ Ada ${pendingN} isian yang belum terkirim ke sekolah karena internet. Jangan hapus data aplikasi; isian akan dikirim otomatis saat tersambung. <button class="btn btn-ghost btn-sm" id="flushPendingBtn" style="margin-top:8px;">Kirim ulang sekarang</button></div>`:''}
   ${view.isToday && streak>0?`<div class="streak-badge">🔥 ${streak} hari berturut-turut mengisi lengkap!</div>`:''}
   ${udzurToggle}
-  ${isUdzur?`<div class="card" style="margin-bottom:14px;"><div class="empty">🤲 ${view.isToday?'Hari ini':'Kemarin'} ditandai udzur (haid). Amaliyah terkait shalat ditandai "Udzur" di bawah dan tidak dihitung dalam nilai; amaliyah lain tetap perlu diisi seperti biasa.</div></div>`:''}
+  ${isUdzur?`<div class="card" style="margin-bottom:14px;"><div class="empty">🤲 ${DayWord} ditandai udzur (haid). Amaliyah terkait shalat ditandai "Udzur" di bawah dan tidak dihitung dalam nilai; amaliyah lain tetap perlu diisi seperti biasa.</div></div>`:''}
   <div class="honesty-banner">
     <div class="ic">🤲</div>
     <div class="txt"><b>Sebelum menceklis…</b>Pastikan yang Anda centang benar-benar sudah dikerjakan anak. Kejujuran orang tua adalah teladan pertama bagi kejujuran anak.</div>
   </div>
   <div class="autosave-note">✅ <b>Tidak ada tombol Kirim.</b> Setiap kali Anda mengetuk kotak amaliyah, data <b>langsung tersimpan otomatis</b> ke sistem. Cukup centang, lalu selesai.</div>
-  <div class="section-title">Ceklis Amaliyah ${view.isToday?'Hari Ini':'Kemarin'} (${done}/${total})</div>
+  <div class="section-title">Ceklis Amaliyah ${view.isToday?'Hari Ini':(view.date===yesterdayKey()?'Kemarin':fmtDayLong(view.date))} (${done}/${total})</div>
+  <div class="day-progress ${total&&done>=total?'full':''}"><div style="width:${total?Math.round(done/total*100):0}%;"></div></div>
   <div class="card">
     ${list.length===0?'<div class="empty">Admin belum menambahkan amaliyah untuk kelompok ini.</div>':list.map(t=>{
       const isHaidExcluded = isUdzur && t.excludedDuringHaid;
@@ -3682,7 +3906,7 @@ function renderParentCeklis(child){
       return `
       <div class="task-item">
         <div class="chk ${isDone?'done':''} ${locked?'locked':''}" data-toggle-task="${t.id}" title="${locked?('Terkunci hingga waktu Isya'+(ishaLabel?(' (±'+ishaLabel+')'):'')):''}">${locked?'🔒':''}</div>
-        <div class="task-label ${isDone?'done':''}">${t.ramadhanOnly?'🌙 ':''}${t.name}${isDone&&entry.late?'<div class="muted" style="font-size:12px;margin-top:2px;">Diisi susulan</div>':''}${locked?`<div class="muted" style="font-size:12px;margin-top:2px;">Terkunci hingga waktu Isya${ishaLabel?(' (±'+ishaLabel+')'):''}</div>`:''}</div>
+        <div class="task-label ${isDone?'done':''}">${t.ramadhanOnly?'🌙 ':''}${t.name}${isDone&&entry.late?'<div class="muted" style="font-size:12px;margin-top:2px;text-decoration:none;display:inline-block;">📝 Diisi susulan</div>':''}${locked?`<div class="muted" style="font-size:12px;margin-top:2px;">Terkunci hingga waktu Isya${ishaLabel?(' (±'+ishaLabel+')'):''}</div>`:''}</div>
         ${isDone?`<div class="task-time">${fmtTime(entry.time)}</div>`:''}
         ${state.featureFlags.photo?`
         <label class="cam-btn" title="${photo?'Ganti foto bukti':'Tambah foto bukti'}">
@@ -3693,7 +3917,7 @@ function renderParentCeklis(child){
       </div>`;
     }).join('')}
   </div>
-  <p class="muted" style="margin:-6px 0 0;">Ceklis otomatis dicatat waktunya, dan direset setiap hari.${canFillYesterday()?' Lupa mengisi kemarin? Pilih "Kemarin (susulan)" di atas.':''}</p>`;
+  <p class="muted" style="margin:-6px 0 0;">Ceklis otomatis dicatat waktunya, dan direset setiap hari.${canFillYesterday()?' Lupa mengisi hari sebelumnya? Pilih tanggalnya di atas.':''}</p>`;
 }
 function renderParentNilai(child){
   const ym = state.profileMonth || currentYm();
@@ -3916,18 +4140,31 @@ function attachParentEvents(){
   });
   document.querySelectorAll('[data-toggle-task]').forEach(el=>{
     el.onclick = ()=>{
-      if(state.ceklisDay==='yesterday' && !(state.dayData && state.dayData.date===yesterdayKey())) return;
+      const bt = backfillTarget();
+      if(bt && !(state.dayData && state.dayData.date===bt)) return;
       toggleTask(state.selectedChildId, el.dataset.toggleTask);
     };
   });
-  document.querySelectorAll('[data-ceklis-day]').forEach(el=>{
-    el.onclick = async ()=>{
-      state.ceklisDay = el.dataset.ceklisDay;
-      render();
-      if(state.ceklisDay==='yesterday'){ await loadDayChecklist(yesterdayKey()); }
-      else { await loadTodayChecklist(); }
-      render();
-    };
+  const pickCeklisDate = async (dk)=>{
+    if(!dk || dk===todayKey()){ state.ceklisDate = null; render(); await loadTodayChecklist(); render(); return; }
+    if(!canBackfillDate(dk)){ showToast(`Hanya bisa mengisi susulan sampai ${backfillDays()} hari ke belakang`); render(); return; }
+    state.ceklisDate = dk; render();
+    await loadDayChecklist(dk);
+    render();
+  };
+  document.querySelectorAll('[data-ceklis-day]').forEach(el=>{ el.onclick = ()=> pickCeklisDate(el.dataset.ceklisDay); });
+  const dp = document.getElementById('ceklisDatePicker');
+  if(dp){
+    dp.onchange = ()=> pickCeklisDate(dp.value);
+    dp.onclick = ()=>{ try{ if(dp.showPicker) dp.showPicker(); }catch(e){} };
+  }
+  const backLink = document.getElementById('backToTodayLink');
+  if(backLink) backLink.onclick = (e)=>{ e.preventDefault(); pickCeklisDate(null); };
+  // ketuk di mana saja pada baris amaliyah untuk mencentang (lebih mudah di HP)
+  document.querySelectorAll('.task-item').forEach(row=>{
+    const chk = row.querySelector('[data-toggle-task]');
+    if(!chk) return;
+    row.onclick = (e)=>{ if(e.target.closest('[data-toggle-task],.cam-btn,a,input')) return; chk.click(); };
   });
   const flushBtn = document.getElementById('flushPendingBtn');
   if(flushBtn) flushBtn.onclick = async ()=>{ await flushPendingWrites(true); render(); };
@@ -3943,7 +4180,7 @@ function attachParentEvents(){
       const view = ceklisView();
       const res = await setUdzurOn(view.date, state.selectedChildId, e.target.checked);
       render();
-      if(res===true) showToast(e.target.checked ? (view.isToday?'Hari ini':'Kemarin')+' ditandai udzur (haid)' : 'Tanda udzur dibatalkan');
+      if(res===true) showToast(e.target.checked ? (()=>{const w=relDayWord(view.date);return w.charAt(0).toUpperCase()+w.slice(1);})()+' ditandai udzur (haid)' : 'Tanda udzur dibatalkan');
       else saveResultToast(res);
     };
   }
@@ -4179,7 +4416,7 @@ function openChild(id){
   state.profileMonth = currentYm();
   state.profileResult = null;
   state.riwayat = null;
-  state.ceklisDay = 'today'; state.dayData = null;
+  state.ceklisDate = null; state.dayData = null;
   render();
   loadTodayChecklist().then(render); // ambil data terbaru dari server setiap kali anak dibuka
   loadProfile(state.students.find(s=>s.id===id), state.profileMonth);
@@ -4620,7 +4857,7 @@ function attachRekapMenyeluruhEvents(){
 async function refreshParentData(){
   if(state.screen!=='parent' || !state.selectedChildId) return;
   await loadTodayChecklist();
-  if(state.ceklisDay==='yesterday' && canFillYesterday()) await loadDayChecklist(yesterdayKey());
+  if(backfillTarget()) await loadDayChecklist(backfillTarget());
   const ann = await storeGet('announcements'); if(ann) state.announcements = ann;
   render();
 }
