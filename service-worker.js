@@ -1,47 +1,38 @@
-// Naikkan angka versi ini SETIAP KALI kamu push perubahan besar ke GitHub,
-// supaya HP pengguna lama membuang cache lama dan mengambil yang baru.
-const CACHE_NAME = 'amaliyah-harian-v4';
+// Service worker Amaliyah Harian — "jaringan dulu", jadi HP selalu memakai versi terbaru
+// bila ada internet, dan memakai salinan tersimpan hanya saat offline.
+const CACHE = 'amaliyah-harian-v3';
 
-const CORE_FILES = [
-  './',
-  './index.html',
-  './manifest.json',
-];
+self.addEventListener('install', (e) => { self.skipWaiting(); });
 
-// Saat service worker pertama kali dipasang: simpan file inti ke cache
-self.addEventListener('install', (event) => {
-  self.skipWaiting(); // langsung aktif, tidak nunggu tab lama ditutup
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_FILES))
-  );
+self.addEventListener('activate', (e) => {
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k)));
+    await self.clients.claim();
+  })());
 });
 
-// Saat aktif: hapus cache versi lama biar tidak menumpuk
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-      )
-    ).then(() => self.clients.claim())
-  );
-});
-
-// Strategi: NETWORK-FIRST
-// -> Kalau HP online: selalu ambil versi terbaru dari GitHub Pages (ini yang
-//    bikin app "mengikuti" update di GitHub setiap kali dibuka).
-// -> Kalau HP offline: pakai versi terakhir yang tersimpan di cache, supaya
-//    app tetap bisa dibuka walau tidak ada internet.
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-
-  event.respondWith(
-    fetch(event.request)
-      .then((networkResponse) => {
-        const responseClone = networkResponse.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, responseClone));
-        return networkResponse;
-      })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
-  );
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; // Firebase, Google, CDN: biarkan lewat jaringan
+  e.respondWith((async () => {
+    try {
+      const fresh = await fetch(req, { cache: 'no-store' });
+      if (fresh && fresh.ok && !url.search.includes('cek-versi')) {
+        const c = await caches.open(CACHE);
+        c.put(req, fresh.clone());
+      }
+      return fresh;
+    } catch (err) {
+      const cached = await caches.match(req, { ignoreSearch: true });
+      if (cached) return cached;
+      if (req.mode === 'navigate') {
+        const home = await caches.match('./index.html') || await caches.match('./');
+        if (home) return home;
+      }
+      throw err;
+    }
+  })());
 });
