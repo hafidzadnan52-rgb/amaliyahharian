@@ -18,6 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Caveat&family=Indie+Flower&family=Kalam&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>.book{border-left:14px solid #2f6b57;border-radius:6px 14px 14px 6px;background:#fffdf4}.book textarea{width:100%;box-sizing:border-box;min-height:320px;border:0;outline:0;resize:vertical;font-size:20px;line-height:32px;padding:0 8px 0 44px;color:#233;background:linear-gradient(90deg,transparent 34px,#e79a9a 34px,#e79a9a 35px,transparent 35px),repeating-linear-gradient(transparent 0 31px,#b9d0e8 31px 32px);background-attachment:local}.note{background:#fff6bf;color:#333;border-radius:4px;padding:12px;margin-bottom:12px;box-shadow:0 2px 6px #0002;overflow-wrap:anywhere}.xin{width:100%;box-sizing:border-box;padding:9px;margin:4px 0;border:1px solid var(--line);border-radius:10px;font:inherit}</style>
 <style>
   :root{
     --bg:#F2F0E4; --surface:#FFFFFF; --surface-alt:#EAE6D6;
@@ -752,7 +754,7 @@ body::before{
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js";
-import { getDatabase, ref, get, set, update } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-database.js";
+import { getDatabase, ref, get, set, update, onValue } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-database.js";
 
 const SCHOOL_NAME = "SMP Tahfizhpreneur Cahaya Qur'an";
 const BADGE_LEVELS = [
@@ -839,6 +841,7 @@ function studentInitials(s){ return escapeHtml(String(s.name||'').split(' ').fil
 function studentAvatar(s, size){
   const sz = size || 38;
   const key = s && state.avatars && state.avatars[s.id];
+  if(key && String(key).startsWith('data:image/jpeg;base64,') && /^[A-Za-z0-9+\/=]+$/.test(key.slice(23)) && !((state.role==='banin'||state.role==='banat') && s.group!==state.role)) return `<img src="${key}" class="stu-avatar" style="width:${sz}px;height:${sz}px;object-fit:cover;" alt="">`;
   if(key && AVATARS[key]) return `<img src="${AVATARS[key]}" class="stu-avatar" style="width:${sz}px;height:${sz}px;" alt="" draggable="false">`;
   return `<div class="avatar" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*0.36)}px;border-radius:50%;">${s?studentInitials(s):''}</div>`;
 }
@@ -858,12 +861,16 @@ function openAvatarPicker(child){
     <div class="hm-title" style="font-size:20px;">Pilih Foto Profil</div>
     <p class="hm-sub">Pilih avatar untuk <b>${escapeHtml(child.name)}</b>. Avatar ini tampil di aplikasi orang tua, wali kelas, dan guru.</p>
     <div class="av-grid">${keys.map(k=>`<button class="av-item ${k===cur?'sel':''}" data-av="${k}" aria-label="Avatar ${k}"><img src="${AVATARS[k]}" alt="" draggable="false"></button>`).join('')}</div>
+    <label class="btn btn-primary btn-block" style="margin-top:12px;display:block;text-align:center">📷 Upload foto sendiri<input type="file" id="avFile" accept="image/*" hidden></label>
     <button class="btn btn-ghost btn-block" id="avClose" style="margin-top:14px;">Tutup</button>
   </div>`;
   document.body.appendChild(wrap);
   requestAnimationFrame(()=> wrap.classList.add('show'));
   const close = ()=>{ wrap.classList.remove('show'); setTimeout(()=>wrap.remove(), 200); };
   wrap.querySelector('#avClose').onclick = close;
+  wrap.querySelector('#avFile').onchange = e=>{ const f=e.target.files[0]; if(!f) return; const u=URL.createObjectURL(f), im=new Image();
+    im.onload=()=>{ const c=document.createElement('canvas'); c.width=c.height=160; const m=Math.min(im.width,im.height); c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160); URL.revokeObjectURL(u); close(); setStudentAvatar(child.id,c.toDataURL('image/jpeg',0.75)); };
+    im.onerror=()=>showToast('Foto tidak bisa dibaca, coba foto lain'); im.src=u; };
   wrap.onclick = (e)=>{ if(e.target===wrap) close(); };
   wrap.querySelectorAll('[data-av]').forEach(b=>{ b.onclick = ()=>{ close(); setStudentAvatar(child.id, b.dataset.av); }; });
 }
@@ -2763,6 +2770,7 @@ function render(){
   keepActiveTabVisible();
   apply3d();
   syncStreakFab();
+  extraHooks();
 }
 /* ---------------- Efek 3D ringan ---------------- */
 const REDUCED_MOTION = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2899,7 +2907,7 @@ function attachLoginEvents(){
 /* ================= Admin ================= */
 function renderAdmin(){
   const unreadSaran = state.saranList.filter(s=>!s.read).length;
-  const tabs = [['today','Hari Ini'],['students','Santri'],['tasks','Amaliyah'],['monthly','Rekap'],['rekapall','Rekap Menyeluruh'],['kuis','Kuis'],['pengumuman','Pengumuman']];
+  const tabs = [['today','Hari Ini'],['students','Santri'],['tasks','Amaliyah'],['monthly','Rekap'],['rekapall','Rekap Menyeluruh'],['kuis','Kuis'],['hadiah','Hadiah 🎁'],['mading','Mading'],['diary','Diary Santri'],['pengumuman','Pengumuman']];
   if(state.featureFlags.analytics) tabs.push(['analytics','Analitik']);
   tabs.push(['galeri','Galeri Foto']);
   tabs.push(['simulasi','Simulasi Nilai'], ['saran',`Saran & Masukan${unreadSaran?` (${unreadSaran})`:''}`], ['settings','Pengaturan']);
@@ -2914,6 +2922,9 @@ function renderAdmin(){
   if(state.adminTab==='simulasi') body = renderAdminSimulasi();
   if(state.adminTab==='saran') body = renderAdminSaran();
   if(state.adminTab==='rekapall') body = renderAdminRekapMenyeluruh();
+  if(state.adminTab==='diary') body = renderAdminDiary();
+  if(state.adminTab==='hadiah') body = renderHadiah();
+  if(state.adminTab==='mading') body = renderMading(null);
   if(state.adminTab==='kuis') body = renderAdminQuiz();
   if(state.adminTab==='pengumuman') body = renderAdminPengumuman();
   if(state.adminTab==='settings') body = renderAdminSettings();
@@ -4576,6 +4587,7 @@ function renderParent(){
   const parentTabsAll = [['ceklis','Ceklis & Nilai'],['riwayat','Riwayat & Nilai'],['pencapaian','Pencapaian']];
   if(state.featureFlags.leaderboard) parentTabsAll.push(['peringkat','Papan Peringkat']);
   parentTabsAll.splice(1, 0, ['kuis','Kuis 🧠']);
+  parentTabsAll.push(['about','About Me 📔'],['mading','Mading 📌']);
   parentTabsAll.push(['saran','Saran & Masukan']);
   parentTabsAll.push(['tutorial','Panduan']);
   const allowedParentTabs = parentTabsAll.map(t=>t[0]);
@@ -4583,6 +4595,8 @@ function renderParent(){
   const tabs = parentTabsAll;
   let body='';
   if(state.parentTab==='ceklis') body = renderParentCeklisDanNilai(child);
+  else if(state.parentTab==='about') body = renderDiary(child);
+  else if(state.parentTab==='mading') body = renderMading(child);
   else if(state.parentTab==='kuis') body = renderParentQuiz(child);
   else if(state.parentTab==='pencapaian') body = renderParentPencapaian(child);
   else if(state.parentTab==='riwayat') body = renderParentRiwayat(child);
@@ -6652,6 +6666,7 @@ const QUIZ_BANK = [[7,"aqidah","Rukun Iman ada berapa?",["6","5","4","7"],"Rukun
 [9,"info","Struktur \"jika ... maka ...\" dalam algoritma disebut struktur...",["Percabangan","Perulangan","Runtunan","Fungsi"],"Percabangan memilih langkah sesuai kondisi."],
 [9,"info","Rumus Excel untuk menjumlahkan sel A1 sampai A10 adalah...",["=SUM(A1:A10)","=AVERAGE(A1:A10)","=COUNT(A1:A10)","=MAX(A1:A10)"],"SUM menjumlahkan, AVERAGE menghitung rata-rata."],
 [9,"info","Pencurian data dengan berpura-pura menjadi pihak tepercaya melalui pesan atau situs palsu disebut...",["Phishing","Coding","Debugging","Browsing"],"Jangan sembarangan memberikan kata sandi atau kode OTP."]];
+QUIZ_BANK.push(...[[7, "aqidah", "Tauhid yang berarti mengesakan Allah dalam ibadah disebut...", ["Uluhiyah", "Rububiyah", "Asma wa Shifat", "Mulkiyah"], "QS. Adz-Dzariyat: 56."], [7, "aqidah", "Dosa yang tidak diampuni bila pelakunya mati tanpa bertaubat adalah...", ["Syirik", "Ghibah", "Dusta", "Malas"], "QS. An-Nisa: 48."], [7, "quran", "Surah yang disebut Ummul Kitab adalah...", ["Al-Fatihah", "Al-Baqarah", "Yasin", "Al-Ikhlas"], "HR. Tirmidzi tentang Al-Fatihah."], [7, "quran", "Hadits 'Sesungguhnya amal itu tergantung...'", ["niatnya", "hartanya", "usianya", "jumlahnya"], "HR. Bukhari no. 1 dan Muslim no. 1907."], [7, "quran", "Sebaik-baik kalian adalah yang...", ["belajar Al-Qur'an dan mengajarkannya", "paling kaya", "paling kuat", "paling terkenal"], "HR. Bukhari no. 5027."], [7, "fiqih", "Shalat tidak diterima dari orang berhadats sampai ia...", ["berwudhu", "bersedekah", "berdzikir", "berpuasa"], "HR. Bukhari no. 135 dan Muslim no. 225."], [7, "fiqih", "Pengganti wudhu ketika tidak ada air adalah...", ["Tayammum", "Mandi", "Istinja", "Siwak"], "QS. Al-Maidah: 6."], [7, "adab", "Siapa beriman kepada Allah dan hari akhir, hendaklah berkata baik atau...", ["diam", "marah", "pergi", "tertawa"], "HR. Bukhari no. 6018 dan Muslim no. 47."], [7, "adab", "Saat makan, Nabi memerintahkan membaca basmalah dan makan dengan...", ["tangan kanan", "tangan kiri", "berdiri", "tergesa-gesa"], "HR. Bukhari no. 5376 dan Muslim no. 2022."], [7, "nabi", "Nabi yang diperintahkan membuat kapal adalah...", ["Nuh", "Musa", "Isa", "Yusuf"], "QS. Hud: 37."], [7, "nabi", "Nabi yang diajak bicara langsung oleh Allah adalah...", ["Musa", "Yahya", "Ayyub", "Ilyas"], "QS. An-Nisa: 164."], [7, "sirah", "Sahabat yang menemani Nabi di gua saat hijrah adalah...", ["Abu Bakar", "Umar", "Utsman", "Ali"], "QS. At-Taubah: 40 dan HR. Bukhari."], [7, "mtk", "Hasil 12 × 12 adalah...", ["144", "124", "154", "122"], "12 × 12 = 144."], [7, "mtk", "25% dari 200 adalah...", ["50", "25", "75", "40"], "Seperempat dari 200."], [7, "ipa", "Proses tumbuhan membuat makanan disebut...", ["Fotosintesis", "Respirasi", "Transpirasi", "Fermentasi"], "Memakai cahaya matahari."], [7, "ips", "Benua terluas di dunia adalah...", ["Asia", "Afrika", "Eropa", "Australia"], "Asia adalah benua terbesar."], [7, "pkn", "Sila ketiga Pancasila adalah...", ["Persatuan Indonesia", "Ketuhanan Yang Maha Esa", "Keadilan sosial", "Kemanusiaan"], "Sila ke-3."]]);
 /* ================= Kuis Pengetahuan Harian ================= */
 const QUIZ_CATS = { aqidah:'Aqidah (Rukun Iman & Islam)', nabi:'Kisah Nabi & Rasul', sirah:'Sirah Nabawiyah', fiqih:'Fiqih', quran:"Al-Qur'an & Hadits", adab:'Akhlak & Adab',
   ipa:'IPA', ips:'IPS', pkn:'PPKn', mtk:'Matematika', inggris:'Bahasa Inggris', indo:'Bahasa Indonesia', info:'Informatika' };
@@ -6673,6 +6688,8 @@ function quizDayIndex(dk){ return Math.floor(new Date(dk+'T00:00:00Z').getTime()
 function quizPickIds(student, dk){
   const g = studentGrade(student);
   const pool = quizBank().filter(q=> (Number(q.lvl)||7) <= g);
+  const m = state.quizMapel;
+  if(m && m!=='acak') return seededShuffle(pool.filter(q=>q.cat===m), student.id+'|'+dk).slice(0,QUIZ_PER_DAY).map(q=>q.id);
   const ag = seededShuffle(pool.filter(q=>QUIZ_AGAMA.includes(q.cat)), student.id+'|agama');
   const um = seededShuffle(pool.filter(q=>!QUIZ_AGAMA.includes(q.cat)), student.id+'|umum');
   const d = quizDayIndex(dk);
@@ -6783,7 +6800,7 @@ function renderParentQuiz(child){
       <div class="muted" style="font-size:12.5px;line-height:1.5;">${QUIZ_PER_DAY} soal setiap hari · Kelas ${g} · ${QUIZ_SECONDS} detik per soal · 1 poin tiap jawaban benar. Soal agama, IPA, IPS, Matematika, Bahasa Inggris, dan lainnya.</div>
     </div>
   </div>
-  <div class="card">${status}
+  <div class="card">${!rec?`<label>Pilih mata pelajaran<select class="xin" id="qMapel"><option value="acak">🎲 Acak</option>${Object.entries(QUIZ_CATS).map(([k,v])=>`<option value="${k}" ${state.quizMapel===k?'selected':''}>${v}</option>`).join('')}</select></label>`:''}${status}
     <p class="muted" style="font-size:12px;margin:10px 0 0;text-align:center;">🤲 Biarkan ananda menjawab sendiri ya, Ayah/Bunda cukup mendampingi. Kejujuran lebih berharga daripada poin.</p>
   </div>
   <div class="kpi-grid">
@@ -6799,6 +6816,7 @@ function renderParentQuiz(child){
 }
 function attachParentQuizEvents(child){
   attachQuizBoardEvents();
+  const mp = document.getElementById('qMapel'); if(mp) mp.onchange = ()=>{ state.quizMapel = mp.value; };
   const b = document.getElementById('quizStartBtn'); if(b) b.onclick = ()=> startQuiz(child);
   const r = document.getElementById('quizReviewBtn'); if(r) r.onclick = ()=> showQuizReview(child);
 }
@@ -7158,6 +7176,97 @@ document.addEventListener('visibilitychange', ()=>{
   refreshParentData();
 });
 initApp().then(()=>{ updatePendingBadge(); flushPendingWrites(false); });
+
+/* ===== Diary, Mading, Hadiah ===== */
+var X = { cache:{}, unsub:null, watch:null };
+function xGet(path){ if(path in X.cache) return X.cache[path]; X.cache[path]=undefined; storeGet(path).then(v=>{ X.cache[path]=v||{}; render(); }); }
+const xName = id => escapeHtml((state.students.find(s=>s.id===id)||{}).name||'Santri');
+const xId = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+async function xSave(path,val,msg){ const r=await storeSetPath(path,val); showToast(r===true?msg:r==='pending'?'Menunggu internet…':'Gagal menyimpan'); return r; }
+const FONTS=['Kalam','Patrick Hand','Caveat','Indie Flower'];
+function renderDiary(c){
+  const pins=xGet('diary-pin'); if(!pins) return '<div class="card">Membuka buku…</div>';
+  if(state.diaryOpen!==c.id) return `<div class="section-title">About Me — Diary</div><div class="card"><p>${pins[fbKey(c.id)]?'Masukkan PIN diary kamu.':'Buat PIN diary (minimal 4 angka). Jangan beri tahu siapa pun.'} Diary ini juga bisa dibaca admin.</p><input class="xin" type="password" inputmode="numeric" id="dPin" maxlength="8" placeholder="PIN"><button class="btn btn-primary btn-block" id="dUnlock">Buka diary</button></div>`;
+  const p=`diary/${fbKey(c.id)}`, all=xGet(p); if(!all) return '<div class="card">Membuka buku…</div>';
+  const d=state.diaryDate||todayKey(), e=all[d]||{}, f=FONTS.includes(e.font)?e.font:FONTS[0];
+  return `<div class="section-title">About Me — Diary</div><div class="card book">
+  <input type="date" class="xin" id="dDate" value="${d}" max="${todayKey()}">
+  <select class="xin" id="dFont">${FONTS.map(x=>`<option ${x===f?'selected':''}>${x}</option>`).join('')}</select>
+  <textarea id="dText" maxlength="4000" style="font-family:'${f}',cursive" placeholder="Hari ini aku bersyukur karena…">${escapeHtml(e.text||'')}</textarea>
+  <button class="btn btn-primary btn-block" id="dSave">Simpan diary</button></div>`;
+}
+function renderMading(c){
+  const g=c?c.group:(state.madingGroup||'banin'), p=`status/${g}`, all=xGet(p);
+  const head=`<div class="section-title">Mading ${g==='banat'?'Banat':'Banin'}</div>`+(c?`<div class="card"><textarea class="xin" id="mText" maxlength="200" placeholder="Tulis status atau kata-kata baikmu"></textarea><button class="btn btn-primary btn-block" id="mPost" data-g="${g}">Tempel di mading</button></div>`:`<select class="xin" id="mGroup"><option value="banin">Banin</option><option value="banat" ${g==='banat'?'selected':''}>Banat</option></select>`)+`<button class="btn btn-ghost btn-sm" id="mRefresh">Muat ulang</button>`;
+  if(!all) return head+'<div class="card">Memuat…</div>';
+  const del=path=>c?'':`<button class="icon-btn" data-del="${path}">🗑</button>`;
+  return head+Object.entries(all).filter(([,v])=>v&&v.text).sort((a,b)=>b[1].at-a[1].at).slice(0,50).map(([k,v])=>`<div class="note"><b>${xName(v.sid)}</b> ${del(`${p}/${k}`)}<p>${escapeHtml(v.text)}</p>
+  <div style="display:flex;flex-wrap:wrap;gap:6px">${REACT.map(([r,l])=>{ const n=Object.values(v.react||{}).filter(x=>x===r).length, mine=c&&(v.react||{})[fbKey(c.id)]===r; return `<button class="period-chip ${mine?'active':''}" ${c?`data-react="${p}/${k}/react/${fbKey(c.id)}" data-r="${r}"`:'disabled'}>${l} ${n||''}</button>`; }).join('')}</div></div>`).join('');
+}
+const REACT=[['doa','🤲 Barakallahu fiik'],['semangat','💪 Semangat'],['suka','❤️'],['jempol','👍'],['senyum','😊']];
+function renderAdminDiary(){
+  const id=state.adminDiary, all=id?xGet(`diary/${fbKey(id)}`):{};
+  const list=Object.entries(all||{}).sort((a,b)=>b[0].localeCompare(a[0]));
+  return `<div class="section-title">Diary santri</div><div class="card"><select class="xin" id="adSel"><option value="">Pilih santri</option>${state.students.map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${escapeHtml(x.name)}</option>`).join('')}</select>${id?'<button class="btn btn-ghost btn-sm" id="adPin">Reset PIN diary</button>':''}</div>
+  ${!all?'<div class="card">Memuat…</div>':list.map(([d,e])=>`<div class="card"><b>${escapeHtml(d)}</b><p style="white-space:pre-wrap">${escapeHtml(e.text||'')}</p></div>`).join('')||(id?'<div class="card">Belum ada tulisan.</div>':'')}`;
+}
+function xHistory(sent){ const t=v=>v?fmtDateTime(new Date(v).toISOString()):'-'; const out=[]; Object.entries(sent).forEach(([sid,o])=>Object.entries(o||{}).forEach(([m,r])=>{ if(!r) return; const st=state.students.find(x=>fbKey(x.id)===sid)||{}; out.push({sid,m,r,row:{Nama:st.name||'Santri terhapus',Kelas:st.kelas||'',Kelompok:st.group||'',Poin:Number(m),Hadiah:r.hadiah||'',Dikirim:t(r.at),Diklaim:t(r.claimed),Diserahkan:t(r.given)}}); })); return out.sort((a,b)=>b.r.at-a.r.at); }
+function xPoints(sid, ym){ let n=0; Object.entries(state.quizAll||{}).forEach(([dk,day])=>{ if(ym && !dk.startsWith(ym)) return; const r=day&&day[fbKey(sid)]; if(r) n+=(r.ans||[]).filter(a=>a&&a.c).length; }); return n; }
+const MS=[50,100,150,200];
+function renderHadiah(){
+  const cfg=xGet('reward-config'), sent=xGet('reward-sent');
+  if(!state.quizAll){ loadQuizAll().then(render); }
+  if(!cfg||!sent||!state.quizAll) return '<div class="card">Memuat…</div>';
+  const rows=[]; state.students.forEach(s=>{ const n=xPoints(s.id); MS.forEach(m=>{ if(n>=m) rows.push({s,m,n,r:(sent[fbKey(s.id)]||{})[m]}); }); });
+  return `<div class="section-title">Hadiah poin kuis</div><div class="card">${MS.map(m=>`<label>${m} poin<input class="xin" data-cfg="${m}" value="${escapeHtml(cfg[m]||'')}" placeholder="Nama hadiah"></label>`).join('')}<button class="btn btn-primary" id="hSave">Simpan hadiah</button></div>
+  <div class="card">${rows.map(x=>`<div class="row between"><span>${escapeHtml(x.s.name)}: ${x.m} poin</span>${x.r?`<small>${x.r.claimed?'✅ Diklaim':'Terkirim'}</small>`:`<button class="btn btn-primary btn-sm" data-send="${x.s.id}|${x.m}">Kirim</button>`}</div>`).join('')||'Belum ada santri yang mencapai 50 poin.'}</div>
+  <div class="section-title">Riwayat hadiah</div><div class="card">${xHistory(sent).map(h=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><b>${escapeHtml(h.row.Nama)}</b>: ${escapeHtml(h.row.Hadiah)} (${h.row.Poin} poin)<br><small>Dikirim ${h.row.Dikirim} | Diklaim ${h.row.Diklaim} | Diserahkan ${h.row.Diserahkan}</small>${h.r.given?'':` <button class="btn btn-ghost btn-sm" data-given="${h.sid}|${h.m}">Tandai diserahkan</button>`}</div>`).join('')||'Belum ada hadiah terkirim.'}</div>
+  <button class="btn btn-ghost btn-block" id="hReload">Muat ulang</button><button class="btn btn-primary btn-block" id="hExcel">Unduh Excel</button>
+  <button class="btn btn-ghost btn-block" id="hMonthly">🏅 Santri terajin bulan lalu</button>`;
+}
+function xModal(html){ const w=document.createElement('div'); w.className='hm-overlay show'; w.style.zIndex=200; w.innerHTML=`<div class="hm-card" style="max-height:85vh;overflow:auto">${html}<button class="btn btn-ghost btn-block" data-x>Tutup</button></div>`; w.querySelector('[data-x]').onclick=()=>w.remove(); document.body.appendChild(w); return w; }
+async function showMonthly(){
+  const d=new Date(); d.setDate(0); const ym=dateKey(d).slice(0,7);
+  await loadQuizAll(true); const {rows}=await computeMonthly(ym);
+  const days=id=>Object.entries(state.quizAll).filter(([k,v])=>k.startsWith(ym)&&v&&v[fbKey(id)]).length;
+  const list=g=>rows.filter(r=>r.group===g).map(r=>({r,q:days(r.id),n:r.pct*0.7+days(r.id)/d.getDate()*30})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n).slice(0,5).map((x,i)=>`<div>${i+1}. <b>${escapeHtml(x.r.name)}</b><br><small>Amaliyah ${x.r.pct}%, kuis ${x.q} hari</small></div>`).join('')||'<small>Belum ada data</small>';
+  xModal(`<div class="hm-title">🏅 Santri terajin ${monthLabelId(ym)}</div><h4>Banin</h4>${list('banin')}<h4>Banat</h4>${list('banat')}`);
+}
+function watchReward(){
+  const sid=state.screen==='parent'?state.selectedChildId:null;
+  if(sid===X.watch) return; if(X.unsub) X.unsub(); X.unsub=null; X.watch=sid; if(!sid) return;
+  const shown={};
+  X.unsub=onValue(ref(db,'amaliyah/reward-sent/'+fbKey(sid)), snap=>{ Object.entries(snap.val()||{}).forEach(([m,r])=>{ if(!r||r.claimed||shown[m]) return; shown[m]=1;
+    const w=xModal(`<div class="hm-title">🎁 Barakallahu fiik!</div><p>Kamu mencapai <b>${Number(m)} poin</b>. Hadiahmu: <b>${escapeHtml(r.hadiah)}</b></p><button class="btn btn-primary btn-block" data-claim>Klaim hadiah</button>`);
+    w.querySelector('[data-claim]').onclick=async()=>{ w.remove(); await xSave(`reward-sent/${fbKey(sid)}/${m}/claimed`,Date.now(),'Hadiah diklaim, temui admin ya'); }; }); });
+}
+function extraHooks(){
+  watchReward();
+  if(state.screen==='admin'){ let seen; try{ seen=localStorage.getItem('p:monthly-seen'); }catch(e){} if(seen!==currentYm() && !X.monthly){ X.monthly=true; showMonthly().then(()=>{ try{ localStorage.setItem('p:monthly-seen',currentYm()); }catch(e){} }); } }
+  const $=id=>document.getElementById(id), c=state.students.find(s=>s.id===state.selectedChildId);
+  if($('dSave')){ const p=`diary/${fbKey(c.id)}`;
+    $('dDate').onchange=e=>{ state.diaryDate=e.target.value; render(); };
+    $('dFont').onchange=e=>{ $('dText').style.fontFamily=`'${e.target.value}',cursive`; };
+    $('dSave').onclick=()=>{ const d=$('dDate').value, v={text:$('dText').value,font:$('dFont').value}; (X.cache[p]=X.cache[p]||{})[d]=v; xSave(`${p}/${d}`,v,'Diary tersimpan'); }; }
+  const reload=()=>{ Object.keys(X.cache).forEach(k=>{ if(k.startsWith('status/')) delete X.cache[k]; }); render(); };
+  if($('mRefresh')) $('mRefresh').onclick=reload;
+  if($('mGroup')) $('mGroup').onchange=e=>{ state.madingGroup=e.target.value; render(); };
+  if($('mPost')) $('mPost').onclick=async()=>{ const t=$('mText').value.trim(); if(!t) return; await xSave(`status/${$('mPost').dataset.g}/${xId()}`,{sid:c.id,text:t,at:Date.now()},'Status ditempel'); reload(); };
+  document.querySelectorAll('[data-react]').forEach(el=>el.onclick=async()=>{ el.disabled=true; await xSave(el.dataset.react, el.classList.contains('active')?null:el.dataset.r,'Tersimpan'); reload(); });
+  if(state.parentTab!=='about' || state.screen!=='parent') state.diaryOpen=null;
+  if($('dUnlock')) $('dUnlock').onclick=async()=>{ const v=$('dPin').value; if(!/^\d{4,8}$/.test(v)){ showToast('PIN harus 4 sampai 8 angka'); return; } const k=fbKey(c.id), h=qHash(c.id+'|'+v), old=await storeGet('diary-pin/'+k);
+    if(old && old!==h){ showToast('PIN salah'); return; } if(!old && await xSave('diary-pin/'+k,h,'PIN dibuat')===false) return; X.cache['diary-pin'][k]=h; state.diaryOpen=c.id; render(); };
+  if($('adSel')) $('adSel').onchange=e=>{ state.adminDiary=e.target.value; delete X.cache[`diary/${fbKey(state.adminDiary)}`]; render(); };
+  if($('adPin')) $('adPin').onclick=async()=>{ await xSave('diary-pin/'+fbKey(state.adminDiary),null,'PIN direset'); delete X.cache['diary-pin']; };
+  if($('hReload')) $('hReload').onclick=()=>{ delete X.cache['reward-sent']; state.quizAll=null; render(); };
+  if($('hExcel')) $('hExcel').onclick=()=>{ const rows=xHistory(X.cache['reward-sent']).map(h=>h.row); if(!rows.length){ showToast('Belum ada riwayat'); return; } const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),'Riwayat Hadiah'); XLSX.writeFile(wb,`riwayat-hadiah-${todayKey()}.xlsx`); };
+  document.querySelectorAll('[data-given]').forEach(el=>el.onclick=async()=>{ const [sid,m]=el.dataset.given.split('|'), now=Date.now(); X.cache['reward-sent'][sid][m].given=now; await xSave(`reward-sent/${sid}/${m}/given`,now,'Ditandai diserahkan'); render(); });
+  document.querySelectorAll('[data-del]').forEach(el=>el.onclick=async()=>{ await xSave(el.dataset.del,null,'Dihapus'); reload(); });
+  if($('hSave')) $('hSave').onclick=()=>{ const v={}; document.querySelectorAll('[data-cfg]').forEach(i=>v[i.dataset.cfg]=i.value.trim()); X.cache['reward-config']=v; xSave('reward-config',v,'Hadiah disimpan'); };
+  if($('hMonthly')) $('hMonthly').onclick=showMonthly;
+  document.querySelectorAll('[data-send]').forEach(el=>el.onclick=async()=>{ const [sid,m]=el.dataset.send.split('|'), h=(X.cache['reward-config']||{})[m]; if(!h){ showToast('Isi dan simpan nama hadiahnya dulu'); return; }
+    const v={hadiah:h,at:Date.now()}, a=X.cache['reward-sent']; (a[fbKey(sid)]=a[fbKey(sid)]||{})[m]=v; await xSave(`reward-sent/${fbKey(sid)}/${m}`,v,'Hadiah terkirim'); render(); });
+}
 </script>
 
 <!-- PWA: registrasi service worker + cek versi baru -->
